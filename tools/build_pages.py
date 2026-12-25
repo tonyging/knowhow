@@ -728,7 +728,7 @@ def build_shop():
                     f'data-track="go-checkout">前往結帳</a>')
         note = ""
     else:
-        order = "https://line.me/R/oaMessage/%40879gqgah/?text=" + quote(sh["order_text"], safe="")
+        order = "https://line.me/R/oaMessage/%40nuohao/?text=" + quote(sh["order_text"], safe="")
         checkout = (f'<a class="pg-btn pg-btn-solid" id="pg-checkout" href="{order}" target="_blank" rel="noopener" '
                     f'data-track="go-order-line">LINE 下單</a>')
         note = f'<p class="pg-pay-note">{e(sh["order_note"])}</p>'

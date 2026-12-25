@@ -10,7 +10,7 @@ UMAMI_DOMAINS = "nuohao.tw,tonyging.github.io"
 
 # 對外的官方頁面（給搜尋引擎辨認同一個品牌）
 SAME_AS = [
-    "https://line.me/R/ti/p/@879gqgah",
+    "https://line.me/R/ti/p/@nuohao",
     "https://www.tasker.com.tw/workroom/nuohao",
     "https://www.linkedin.com/in/tony-chin-15b0aa38b",
     "https://www.pro360.com.tw/service/327978",

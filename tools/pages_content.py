@@ -13,8 +13,8 @@ sitemap.xml 與 JSON-LD。改價格、時程時，要同步首頁 index.html 的
 - 不提現職公司名稱、不提醫療相關內容。
 """
 
-LINE_URL = "https://line.me/R/ti/p/@879gqgah"
-LINE_ID = "@879gqgah"
+LINE_URL = "https://line.me/R/ti/p/@nuohao"
+LINE_ID = "@nuohao"
 
 SERVICES = [
     {
@@ -340,15 +340,15 @@ WORKS = [
     {
         "slug": "knowhow-line-oa",
         "title": "LINE 官方帳號圖文選單＋詢價分流實例：諾豪資訊自己的帳號",
-        "description": "諾豪資訊自己的 LINE 官方帳號 @879gqgah：品牌化的大頭貼、封面、四格圖文選單，加好友歡迎訊息、作品卡片輪播，以及「我要報價」詢價分流，摘要直接推播給負責人。加好友就能實際操作。",
+        "description": "諾豪資訊自己的 LINE 官方帳號 @nuohao：品牌化的大頭貼、封面、四格圖文選單，加好友歡迎訊息、作品卡片輪播，以及「我要報價」詢價分流，摘要直接推播給負責人。加好友就能實際操作。",
         "h1": "LINE\u00a0官方帳號<wbr>做好長什麼樣？<wbr>加諾豪的帳號看",
         "en": "CASE ・ LINE OA",
         "name": "諾豪資訊 LINE 官方帳號",
         "kind": "實際上線・自己的帳號",
-        "answer": "諾豪自己的 LINE 官方帳號就是實例（LINE ID：@879gqgah）。加好友後可以看到品牌化的圖文選單、歡迎訊息、作品卡片，點「我要報價」回答幾個問題，摘要會直接推播給負責人。其中作品卡片與詢價分流是選購項目，另外報價。",
+        "answer": "諾豪自己的 LINE 官方帳號就是實例（LINE ID：@nuohao）。加好友後可以看到品牌化的圖文選單、歡迎訊息、作品卡片，點「我要報價」回答幾個問題，摘要會直接推播給負責人。其中作品卡片與詢價分流是選購項目，另外報價。",
         "lead": "諾豪自己的 LINE 官方帳號就是實例。",
         "lead_hl": "加好友，自己點一遍就懂。",
-        "lead_note": "LINE ID：@879gqgah ・ 作品卡片、報價問答是加購項目",
+        "lead_note": "LINE ID：@nuohao ・ 作品卡片、報價問答是加購項目",
         "chores": {
             "title": "哪些事不用你回了",
             "cols": ("客人想知道", "沒設定的帳號", "做好之後"),
