@@ -43,6 +43,16 @@ WORK_SHORT = {
 WORK_TRACK = {"glimmer-booking": "glimmer", "lanan-coffee": "coffee", "liuwen-shop": "shop", "knowhow-line-oa": "line"}
 LINK_TRACK = {"看網站": "site", "看店家後台": "admin", "開一間示範店": "live",
               "看後台怎麼改": "backend", "加 LINE 好友看看": "add"}
+# 版面是手寫的案例頁（內文在 tools/ 的 HTML 片段）；頁首、頁尾、sitemap 由本腳本套上，跟其他案例頁同步
+MANUAL_WORKS = [{
+    "slug": "onepage-checkout",
+    "short": "一頁式結帳",
+    "body": "case_onepage.html",
+    "name": "運動用品網路商店：一頁式結帳",
+    "title": "OpenCart 一頁式結帳實例：運動用品網路商店｜諾豪資訊",
+    "description": "諾豪資訊的真實客戶案例（已匿名）：運動用品網路商店的 OpenCart 1.5 舊站，6 步結帳改成一頁式結帳，上線後免費維護。",
+    "service": "legacy-upgrade",
+}]
 # 首頁作品屏用的手機版截圖（內容檔的 shots 沒有列，這裡補上；alt 沿用首頁的寫法）
 EXTRA_PHONE = {
     "glimmer-booking": ("../../img/work-glimmer-mobile.webp",
@@ -304,7 +314,9 @@ def cta_card(where):
 def footer():
     sv = "".join(f'<li><a href="../../services/{s["slug"]}/">{e(s["short"])}</a></li>' for s in C.SERVICES)
     sv += '<li><a href="../../shop/">線上購買</a></li>'
-    wk = "".join(f'<li><a href="../../work/{w["slug"]}/">{e(WORK_SHORT[w["slug"]])}</a></li>' for w in C.WORKS)
+    names = [(w["slug"], WORK_SHORT[w["slug"]]) for w in C.WORKS]
+    names[-1:-1] = [(w["slug"], w["short"]) for w in MANUAL_WORKS]
+    wk = "".join(f'<li><a href="../../work/{slug}/">{e(t)}</a></li>' for slug, t in names)
     return f"""<footer class="pg-foot">
   <div class="pg-wrap pg-foot-in">
     <div class="pg-foot-brand">
@@ -611,6 +623,36 @@ def build_work(w):
     write(os.path.join("work", slug, "index.html"), out)
 
 
+def build_manual_work(w):
+    url = url_work(w["slug"])
+    with open(os.path.join(HERE, w["body"]), encoding="utf-8") as f:
+        frag = f.read()
+    cut = frag.index("</style>") + len("</style>")
+    style, main = frag[:cut], frag[cut:].strip("\n")
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            crumb_ld("作品範例", S.SITE + "/#portfolio", w["short"], url),
+            webpage_ld(url, w["title"], w["description"]),
+            {
+                "@type": "CreativeWork",
+                "@id": url + "#work",
+                "name": w["name"],
+                "description": w["description"],
+                "url": url,
+                "inLanguage": "zh-Hant-TW",
+                "creator": {"@id": S.SITE + "/#org"},
+                "about": {"@id": url_service(w["service"]) + "#service"},
+                "mainEntityOfPage": {"@id": url + "#webpage"},
+            },
+        ],
+    }
+    h = head(w["title"], w["description"], url, ld).replace("</head>", style + "\n</head>")
+    out = page_shell(h, main + "\n" + cta_card("bottom")).replace(
+        GEN_NOTE, "<!-- 由 tools/build_pages.py 產生，不要手動修改；內文改 tools/%s 再重跑 -->" % w["body"])
+    write(os.path.join("work", w["slug"], "index.html"), out)
+
+
 # ---------- 線上購買頁（/shop/） ----------
 SHOP_JS = """<script>
 (function(){
@@ -848,7 +890,8 @@ def lastmod(rel):
 
 def build_sitemap():
     pages = [("/", "index.html")] + [(f"/services/{s['slug']}/", f"services/{s['slug']}/index.html") for s in C.SERVICES] \
-        + [(f"/work/{w['slug']}/", f"work/{w['slug']}/index.html") for w in C.WORKS] + [("/shop/", "shop/index.html")]
+        + [(f"/work/{w['slug']}/", f"work/{w['slug']}/index.html") for w in C.WORKS] \
+        + [(f"/work/{w['slug']}/", f"work/{w['slug']}/index.html") for w in MANUAL_WORKS] + [("/shop/", "shop/index.html")]
     rows = "".join(
         f"  <url>\n    <loc>{S.SITE}{path}</loc>\n    <lastmod>{lastmod(rel)}</lastmod>\n  </url>\n"
         for path, rel in pages)
@@ -863,6 +906,8 @@ def main():
         build_service(s)
     for w in C.WORKS:
         build_work(w)
+    for w in MANUAL_WORKS:
+        build_manual_work(w)
     build_shop()
     build_sitemap()
 

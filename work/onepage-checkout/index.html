@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>OpenCart 一頁式結帳實例：運動用品網路商店｜諾豪資訊</title>
+<meta name="description" content="諾豪資訊的真實客戶案例（已匿名）：運動用品網路商店的 OpenCart 1.5 舊站，6 步結帳改成一頁式結帳，上線後免費維護。">
+<meta name="theme-color" content="#0E7A55">
+<link rel="canonical" href="https://nuohao.tw/work/onepage-checkout/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="諾豪資訊 Knowhow">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="OpenCart 一頁式結帳實例：運動用品網路商店｜諾豪資訊">
+<meta property="og:description" content="諾豪資訊的真實客戶案例（已匿名）：運動用品網路商店的 OpenCart 1.5 舊站，6 步結帳改成一頁式結帳，上線後免費維護。">
+<meta property="og:url" content="https://nuohao.tw/work/onepage-checkout/">
+<meta property="og:image" content="https://nuohao.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="諾豪資訊 Knowhow：把專業知識，變成可以直接使用的成品">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenCart 一頁式結帳實例：運動用品網路商店｜諾豪資訊">
+<meta name="twitter:description" content="諾豪資訊的真實客戶案例（已匿名）：運動用品網路商店的 OpenCart 1.5 舊站，6 步結帳改成一頁式結帳，上線後免費維護。">
+<meta name="twitter:image" content="https://nuohao.tw/og.png">
+<link rel="icon" href="../../logo.png">
+<link rel="stylesheet" href="../../assets/page.css">
+<script defer src="../../assets/lightbox.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="61f8dd1d-a873-4ab9-80a0-dcf2a8809eeb" data-domains="nuohao.tw,tonyging.github.io" data-do-not-track="true"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nuohao.tw/work/onepage-checkout/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://nuohao.tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "作品範例",
+          "item": "https://nuohao.tw/#portfolio"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "一頁式結帳",
+          "item": "https://nuohao.tw/work/onepage-checkout/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nuohao.tw/work/onepage-checkout/#webpage",
+      "url": "https://nuohao.tw/work/onepage-checkout/",
+      "name": "OpenCart 一頁式結帳實例：運動用品網路商店｜諾豪資訊",
+      "description": "諾豪資訊的真實客戶案例（已匿名）：運動用品網路商店的 OpenCart 1.5 舊站，6 步結帳改成一頁式結帳，上線後免費維護。",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": {
+        "@id": "https://nuohao.tw/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://nuohao.tw/work/onepage-checkout/#breadcrumb"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://nuohao.tw/work/onepage-checkout/#work",
+      "name": "運動用品網路商店：一頁式結帳",
+      "description": "諾豪資訊的真實客戶案例（已匿名）：運動用品網路商店的 OpenCart 1.5 舊站，6 步結帳改成一頁式結帳，上線後免費維護。",
+      "url": "https://nuohao.tw/work/onepage-checkout/",
+      "inLanguage": "zh-Hant-TW",
+      "creator": {
+        "@id": "https://nuohao.tw/#org"
+      },
+      "about": {
+        "@id": "https://nuohao.tw/services/legacy-upgrade/#service"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://nuohao.tw/work/onepage-checkout/#webpage"
+      }
+    }
+  ]
+}
+</script>
+<style>
+@media (min-width:821px){.pg-steps.pg-steps6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pg-one{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 18px;border:2px solid var(--green);box-shadow:var(--shadow)}
+.pg-one>b{font:12px/1.4 var(--mono);letter-spacing:.2em;color:var(--green);margin-right:6px}
+.pg-one span{flex:1 1 90px;text-align:center;padding:8px 10px;border-radius:99px;background:var(--green-soft);font-weight:700;letter-spacing:.06em}
+.pg-old{padding:0;overflow:hidden;margin-top:24px}
+.pg-old img{display:block;width:100%;height:auto}
+.pg-old figcaption,.pg-old .pg-zoom-hint{font-size:14px;color:var(--muted)}
+.pg-old figcaption{padding:10px 14px;border-top:1px solid var(--line)}
+.pg-new{margin-top:22px}
+.pg-do h3{margin:8px 0 0}
+@media (max-width:640px){.pg-bento .pg-tile.pg-do{display:block}.pg-cs-bento.is-wide .pg-cs-legend{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<!-- 由 tools/build_pages.py 產生，不要手動修改；內文改 tools/case_onepage.html 再重跑 -->
+<header class="pg-top">
+  <div class="pg-top-in">
+    <a class="pg-brand" href="../../"><img src="../../logo.png" width="34" height="34" alt=""><span>諾豪資訊</span></a>
+    <a class="pg-pill" href="https://line.me/R/ti/p/@879gqgah" target="_blank" rel="noopener" data-track="page-line-cta">LINE 洽談</a>
+  </div>
+</header>
+<main class="pg-wrap pg-main" id="main">
+<nav class="pg-crumb pg-rise" aria-label="麵包屑">
+    <a href="../../">首頁</a><span aria-hidden="true">/</span><a href="../../#portfolio">作品範例</a><span aria-hidden="true">/</span><span aria-current="page">一頁式結帳</span>
+  </nav>
+<header class="pg-hero">
+  <div class="pg-hero-txt">
+    <p class="pg-label"><b>01</b><i></i>CASE ・ CHECKOUT</p>
+    <h1 class="pg-h1 pg-rise">運動用品網路商店，<wbr>6 步結帳<wbr>改成 1 頁</h1>
+    <span class="pg-badge pg-rise">真實客戶案例・已匿名</span>
+  </div>
+  <div class="pg-hero-art" aria-hidden="true">
+    <svg class="pg-art" viewBox="0 0 360 220" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect class="pg-d" style="--i:0" pathLength="1" x="18" y="34" width="56" height="34" rx="5"/><rect class="pg-d" style="--i:1" pathLength="1" x="84" y="34" width="56" height="34" rx="5"/><rect class="pg-d" style="--i:2" pathLength="1" x="18" y="92" width="56" height="34" rx="5"/><rect class="pg-d" style="--i:3" pathLength="1" x="84" y="92" width="56" height="34" rx="5"/><rect class="pg-d" style="--i:4" pathLength="1" x="18" y="150" width="56" height="34" rx="5"/><rect class="pg-d" style="--i:5" pathLength="1" x="84" y="150" width="56" height="34" rx="5"/>
+        <path d="M152 109 H214" stroke-dasharray="2 6"/>
+        <path class="pg-d" style="--i:7" pathLength="1" d="M207 102 L215 109 L207 116"/>
+        <rect class="pg-d" style="--i:6" pathLength="1" x="232" y="26" width="110" height="168" rx="9"/>
+        <path class="pg-d" style="--i:8" pathLength="1" d="M252 56 H322"/><path class="pg-d" style="--i:9" pathLength="1" d="M252 76 H322"/><path class="pg-d" style="--i:10" pathLength="1" d="M252 96 H306"/><path class="pg-d" style="--i:11" pathLength="1" d="M252 116 H322"/>
+      </g>
+      <g class="pg-g" fill="currentColor"><circle class="pg-dot" cx="152" cy="109" r="3.5"/><rect class="pg-c3" x="252" y="150" width="70" height="24" rx="6"/></g>
+      <path class="pg-tick" pathLength="1" d="M279 162 l5 5 l10 -10" fill="none" stroke="var(--card)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</header>
+<section class="pg-card pg-answer pg-rise" aria-label="案例資料">
+    <dl class="pg-facts" style="margin:0;padding:0;border:0"><div><dt>結帳流程</dt><dd>6 步 → 1 頁</dd></div><div><dt>原有網站</dt><dd>OpenCart 1.5</dd></div><div><dt>上線後</dt><dd>免費維護</dd></div></dl>
+  </section>
+<section class="pg-sec pg-reveal" aria-labelledby="cs-old-h">
+  <p class="pg-label"><b>02</b><i></i>BEFORE</p>
+  <h2 class="pg-h2" id="cs-old-h">原本結帳要走 6 步</h2>
+  <ol class="pg-steps pg-steps6"><li><b>結帳確認</b></li><li><b>帳戶與帳單</b></li><li><b>配送地址</b></li><li><b>配送方式</b></li><li><b>付款方式</b></li><li><b>最後確認</b></li></ol>
+  <figure class="pg-card pg-old pg-case-fig"><a class="pg-zoom" href="../../img/work-onepage-before.webp" target="_blank" rel="noopener"><img src="../../img/work-onepage-before.webp" width="1400" height="886" loading="lazy" alt="改版前的結帳頁：6 個收合的步驟，只展開第 1 步"></a><figcaption>改版前畫面・點圖可放大</figcaption></figure>
+</section>
+<section class="pg-sec pg-reveal" aria-labelledby="cs-new-h">
+  <p class="pg-label"><b>03</b><i></i>AFTER</p>
+  <h2 class="pg-h2" id="cs-new-h">現在 1 頁填完就送出</h2>
+  <div class="pg-card pg-one"><b>1 PAGE</b><span>訂購人</span><span>收件地址</span><span>配送</span><span>付款</span><span>送出訂單</span></div>
+  <div class="pg-new pg-cs-bento is-wide"><div class="pg-cs-main"><div class="pg-cs-fig has-phone"><div class="pg-cs-win"><i aria-hidden="true"></i><figure class="pg-cs-pic"><a class="pg-zoom" href="../../img/work-onepage-checkout.webp" target="_blank" rel="noopener"><img src="../../img/work-onepage-checkout.webp" width="1400" height="1655" loading="lazy" alt="一頁式結帳桌機畫面：左邊填訂購人、收件地址、配送與付款，右邊是訂單內容與送出訂單"></a><figcaption class="pg-sr">一頁式結帳桌機畫面（示意資料）</figcaption><span class="pg-cs-pin" style="left:74%;top:9.7%" aria-hidden="true">1</span><span class="pg-cs-pin" style="left:56%;top:60%" aria-hidden="true">2</span></figure></div><div class="pg-cs-phone"><figure class="pg-cs-pic"><a class="pg-zoom" href="../../img/work-onepage-mobile.webp" target="_blank" rel="noopener"><img src="../../img/work-onepage-mobile.webp" width="750" height="1624" loading="lazy" alt="一頁式結帳手機畫面：單欄由上往下填寫"></a><figcaption class="pg-sr">一頁式結帳手機畫面（示意資料）</figcaption><span class="pg-cs-pin" aria-hidden="true">3</span></figure></div></div><ol class="pg-cs-legend" aria-label="畫面標註"><li><i>1</i><b>結帳頁直接改數量</b></li><li><i>2</i><b>郵遞區號自動帶入</b></li><li><i>3</i><b>手機單欄填寫</b></li></ol></div></div>
+  <p class="pg-cs-note">截圖內的商品、金額、個人資料與部分文字皆為示意。</p>
+</section>
+<section class="pg-sec pg-reveal" aria-labelledby="cs-do-h">
+  <p class="pg-label"><b>04</b><i></i>SCOPE</p>
+  <h2 class="pg-h2" id="cs-do-h">改版做了這些</h2>
+  <div class="pg-bento"><article class="pg-tile pg-do" style="--sp:4"><span class="pg-mono">第一版</span><h3>縣市、鄉鎮區連動與郵遞區號</h3></article><article class="pg-tile pg-do" style="--sp:4"><span class="pg-mono">第一版</span><h3>公司抬頭與統一編號欄位</h3></article><article class="pg-tile pg-do" style="--sp:4"><span class="pg-mono">第一版</span><h3>銀行轉帳與第三方金流</h3></article><article class="pg-tile pg-do" style="--sp:6"><span class="pg-mono">上線方式</span><h3>測試站確認後才更新正式站</h3></article><article class="pg-tile pg-do" style="--sp:6"><span class="pg-mono">上線方式</span><h3>保留原本結帳，可以退回</h3></article></div>
+</section>
+<section class="pg-sec pg-reveal" aria-labelledby="cs-mt-h">
+  <p class="pg-label"><b>05</b><i></i>MAINTENANCE</p>
+  <h2 class="pg-h2" id="cs-mt-h">免費維護期間又改了 3 項</h2>
+  <div class="pg-bento"><article class="pg-tile pg-do" style="--sp:4"><span class="pg-mono">新增</span><h3>結帳頁直接用紅利點數折抵</h3></article><article class="pg-tile pg-do" style="--sp:4"><span class="pg-mono">新增</span><h3>結帳頁直接移除商品</h3></article><article class="pg-tile pg-do" style="--sp:4"><span class="pg-mono">調整</span><h3>紅利折抵改為固定換算</h3></article></div>
+</section>
+<section class="pg-sec pg-reveal">
+  <p class="pg-label"><b>06</b><i></i>SERVICE</p>
+  <h2 class="pg-h2">對應服務</h2>
+  <a class="pg-card pg-link pg-link-wide" href="../../services/legacy-upgrade/" data-track="case-to-service"><span class="pg-mono">LEGACY UPGRADE</span><b>舊系統升級</b><span class="pg-go">看服務說明 →</span></a>
+</section>
+<section class="pg-cta pg-reveal" aria-labelledby="pg-cta-h">
+    <div>
+      <h2 id="pg-cta-h">想聊聊你的狀況？</h2>
+      <p>LINE ID：@879gqgah・平日一個工作天內回覆</p>
+    </div>
+    <a class="pg-btn pg-btn-white" href="https://line.me/R/ti/p/@879gqgah" target="_blank" rel="noopener" data-track="page-line-cta-bottom">LINE 洽談</a>
+  </section>
+</main>
+<footer class="pg-foot">
+  <div class="pg-wrap pg-foot-in">
+    <div class="pg-foot-brand">
+      <a class="pg-brand" href="../../"><img src="../../logo.png" width="34" height="34" alt=""><span>諾豪資訊</span></a>
+      <p>把專業知識，變成可以直接使用的成品。</p>
+      <p>負責人：阿金，全端工程師。參與過全國性公共服務系統開發，現在專做小店的網站、預約系統與 LINE 官方帳號。</p>
+      <p><a class="pg-u" href="../../#refund">付款方式與退款政策</a></p>
+    </div>
+    <nav class="pg-foot-col" aria-label="服務說明"><h2>服務說明</h2><ul><li><a href="../../services/booking-system/">店家 LINE 預約＋管理後台</a></li><li><a href="../../services/website/">形象官網</a></li><li><a href="../../services/line-official-account/">LINE 官方帳號建置</a></li><li><a href="../../services/legacy-upgrade/">舊系統升級</a></li><li><a href="../../shop/">線上購買</a></li></ul></nav>
+    <nav class="pg-foot-col" aria-label="案例"><h2>案例</h2><ul><li><a href="../../work/glimmer-booking/">微光指尖</a></li><li><a href="../../work/lanan-coffee/">嵐岸咖啡</a></li><li><a href="../../work/liuwen-shop/">六紋</a></li><li><a href="../../work/onepage-checkout/">一頁式結帳</a></li><li><a href="../../work/knowhow-line-oa/">諾豪的 LINE 官方帳號</a></li></ul></nav>
+  </div>
+  <div class="pg-wrap pg-foot-bar"><a class="pg-u" href="../../">回首頁</a><span>© 諾豪資訊</span><span class="pg-tg"><i></i>SMALL &amp; FAST</span></div>
+</footer>
+</body>
+</html>

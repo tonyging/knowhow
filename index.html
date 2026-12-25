@@ -232,6 +232,16 @@
       "description": "諾豪資訊製作的示範作品：小農食品品牌的購物網站與店家後台。購物車、地圖選 7-11／全家門市、超商取貨付款，訂單直接進後台建立寄件單與託運單。品牌與內容皆為虛構。",
       "inLanguage": "zh-Hant-TW",
       "creator": {"@id": "https://nuohao.tw/#org"}
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://nuohao.tw/#work-onepage",
+      "name": "運動用品網路商店：一頁式結帳（真實客戶案例・已匿名）",
+      "url": "https://nuohao.tw/work/onepage-checkout/",
+      "mainEntityOfPage": "https://nuohao.tw/work/onepage-checkout/",
+      "description": "運動用品網路商店的 OpenCart 1.5 舊站，6 步結帳改成一頁式結帳，結帳頁可直接折抵紅利點數、加減數量與移除商品。",
+      "inLanguage": "zh-Hant-TW",
+      "creator": {"@id": "https://nuohao.tw/#org"}
     }
   ]
 }
@@ -899,6 +909,10 @@ html.paged.tall .panel{height:auto;min-height:100vh;min-height:100svh;align-item
 .pf-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .pf-case{font-weight:700;font-size:16px;white-space:nowrap;margin-left:6px;display:inline-flex;align-items:flex-end;min-height:56px;padding-top:25px;margin-top:-25px;box-sizing:border-box}
 .pf-line{display:flex;align-items:center;gap:18px 20px;flex-wrap:wrap;padding:16px 22px}
+/* 沒有示範站的作品只有「案例說明」一個連結：靠左對齊 */
+.pf-cta .pf-case:only-child{margin-left:0}
+/* 四個分頁在窄桌機排成一列：收掉分類小字 */
+@media (min-width:900px) and (max-width:1023px){.pfb-tab{padding-left:14px;padding-right:14px;gap:8px}.pfb-tab span{display:none}}
 .pf-line svg{width:32px;height:32px;color:var(--green);flex:none}
 .pf-lt{flex:1 1 260px;min-width:0}
 .pf-lt b{display:block;font-size:clamp(17px,1.5vw,20px);letter-spacing:.03em;line-height:1.4}
@@ -906,7 +920,7 @@ html.paged.tall .panel{height:auto;min-height:100vh;min-height:100svh;align-item
 .pf-line a.u{font-weight:700;font-size:16px;white-space:nowrap;display:inline-flex;align-items:flex-end;min-height:56px;padding-top:25px;margin-top:-25px;box-sizing:border-box}
 @media (max-width:899px){.pf-main{grid-template-columns:minmax(0,1fr);padding:14px}.pf-line{padding:16px 18px}}
 @media (min-width:900px){html.compact .pf-main{padding:12px}html.compact .pf-line{padding:10px 18px}html.compact .pf-body{gap:8px}}
-/* 作品切換（前綴 pfb-）：桌機用分頁切換兩個作品、兩張疊在同一格所以高度固定；手機與沒有 JS 時直接上下排列 */
+/* 作品切換（前綴 pfb-）：桌機用分頁切換作品、各分頁疊在同一格所以高度固定；手機與沒有 JS 時直接上下排列 */
 .pfb-tabs{display:none}
 @media (min-width:900px){.js .pfb-tabs{display:flex;gap:10px;flex-wrap:wrap}}
 .pfb-tab{display:inline-flex;align-items:baseline;gap:10px;padding:11px 20px;border:1px solid var(--line-strong);border-radius:99px;background:var(--card);
@@ -918,7 +932,7 @@ html.paged.tall .panel{height:auto;min-height:100vh;min-height:100svh;align-item
 .pfb-tab[aria-selected="true"]{border-color:var(--green);background:var(--green-soft);box-shadow:var(--shadow)}
 .pfb-tab[aria-selected="true"] span{color:var(--ink)}
 .pfb-stack{display:grid;gap:14px;min-width:0}
-/* 截圖：桌機畫面＋右下角疊一支手機畫面（兩個作品同一種處理） */
+/* 截圖：桌機畫面＋右下角疊一支手機畫面（各作品同一種處理） */
 .pfb-fig{position:relative;min-width:0;padding-bottom:17.8%}
 .pfb-fig .pf-shot{width:88%}
 .pfb-phone{position:absolute;right:0;bottom:0;width:24%;margin:0;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow)}
@@ -1217,6 +1231,7 @@ html.paged.tall .panel{height:auto;min-height:100vh;min-height:100svh;align-item
             <button class="pfb-tab" type="button" role="tab" id="pfb-t1" aria-controls="pfb-p1" aria-selected="true" data-track="work-tab-glimmer"><i>01</i><b>微光指尖</b><span>美甲美睫預約</span></button>
             <button class="pfb-tab" type="button" role="tab" id="pfb-t2" aria-controls="pfb-p2" aria-selected="false" tabindex="-1" data-track="work-tab-coffee"><i>02</i><b>嵐岸咖啡</b><span>形象官網</span></button>
             <button class="pfb-tab" type="button" role="tab" id="pfb-t3" aria-controls="pfb-p3" aria-selected="false" tabindex="-1" data-track="work-tab-shop"><i>03</i><b>六紋</b><span>購物網站</span></button>
+            <button class="pfb-tab" type="button" role="tab" id="pfb-t4" aria-controls="pfb-p4" aria-selected="false" tabindex="-1" data-track="work-tab-onepage"><i>04</i><b>一頁結帳</b><span>舊站改版</span></button>
           </div>
         </div>
 
@@ -1292,6 +1307,28 @@ html.paged.tall .panel{height:auto;min-height:100vh;min-height:100svh;align-item
                 <a class="btn btn-primary" href="https://tonyging.github.io/demo-shop/" target="_blank" rel="noopener" data-track="work-shop-site">看網站</a>
                 <a class="btn btn-ghost" href="https://tonyging.github.io/demo-shop/admin/" target="_blank" rel="noopener" data-track="work-shop-admin">看店家後台</a>
                 <a class="u pf-case" href="work/liuwen-shop/" data-track="work-shop-case" aria-label="六紋的案例說明">案例說明 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile glow pf-main pfb-pane" id="pfb-p4" role="tabpanel" aria-labelledby="pfb-t4" data-a>
+            <div class="pfb-fig">
+              <figure class="pf-shot"><img src="img/work-onepage.webp" width="1200" height="712" loading="lazy" alt="一頁式結帳桌機畫面（示意資料）：左邊填訂購人與收件地址，右邊是訂單內容與送出訂單"></figure>
+              <figure class="pfb-phone"><img src="img/work-onepage-mobile.webp" width="750" height="1624" loading="lazy" alt="一頁式結帳手機畫面（示意資料）：單欄由上往下填寫"></figure>
+            </div>
+            <div class="pf-body">
+              <span class="badge">真實客戶案例・已匿名</span>
+              <h3 class="th">運動用品網路商店｜OpenCart 一頁式結帳</h3>
+              <ul class="pfb-pts">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>6 步結帳改成 1 頁</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>結帳頁直接折抵紅利點數</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h7M7 8.5v7M13.5 12h7"/></svg>加減數量、移除商品</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>郵遞區號自動帶入</li>
+              </ul>
+              <p class="pfb-svc">對應服務：舊系統升級<b>依範圍報價</b></p>
+              <p class="pf-stack">OPENCART 1.5 ・ PHP</p>
+              <div class="pf-cta">
+                <a class="u pf-case" href="work/onepage-checkout/" data-track="work-onepage-case" aria-label="一頁式結帳的案例說明">案例說明 →</a>
               </div>
             </div>
           </article>
@@ -1482,7 +1519,7 @@ html.paged.tall .panel{height:auto;min-height:100vh;min-height:100svh;align-item
           </nav>
           -->
           <span class="tg"><i></i>SMALL &amp; FAST</span>
-          <nav class="foot-pages" aria-label="服務說明與案例"><div class="nh-fg"><b>服務說明</b><a href="services/booking-system/">預約系統</a><a href="services/website/">形象官網</a><a href="services/line-official-account/">LINE 官方帳號</a><a href="services/legacy-upgrade/">舊系統升級</a><a href="shop/">線上購買</a></div><div class="nh-fg"><b>案例</b><a href="work/glimmer-booking/">微光指尖</a><a href="work/lanan-coffee/">嵐岸咖啡</a><a href="work/knowhow-line-oa/">諾豪的 LINE 官方帳號</a></div></nav>
+          <nav class="foot-pages" aria-label="服務說明與案例"><div class="nh-fg"><b>服務說明</b><a href="services/booking-system/">預約系統</a><a href="services/website/">形象官網</a><a href="services/line-official-account/">LINE 官方帳號</a><a href="services/legacy-upgrade/">舊系統升級</a><a href="shop/">線上購買</a></div><div class="nh-fg"><b>案例</b><a href="work/glimmer-booking/">微光指尖</a><a href="work/lanan-coffee/">嵐岸咖啡</a><a href="work/onepage-checkout/">一頁式結帳</a><a href="work/knowhow-line-oa/">諾豪的 LINE 官方帳號</a></div></nav>
         </footer>
       </div>
     </div></div>
