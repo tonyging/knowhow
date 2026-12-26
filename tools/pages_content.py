@@ -438,7 +438,7 @@ SHOP = {
     ],
     "phone": "0922-170-162",
     "phone_href": "0922170162",
-    "email": "akintech.dev@gmail.com",
+    "email": "hello@nuohao.tw",
     "refund_summary": "退換貨與退款規則（點開查看）",
     "refund_intro": "本商店提供的是依客戶需求客製化的服務，依《通訊交易解除權合理例外情事適用準則》第 2 條第 2 款，不適用七日解除權（鑑賞期）。以下是本商店另行提供的退款保障：",
     "refund": [
