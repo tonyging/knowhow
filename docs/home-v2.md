@@ -59,6 +59,8 @@ py -X utf8 tools/check_home.py
 4. `llms.txt` 要列標價的話，補回流程診斷報告的 NT$1,500。
 5. 跑 `py -X utf8 tools/check_home.py`。
 
+注意：2026-12-28 已定案不用 TapPay、不在官網收錢，付款只寫匯款。`SHOP` 裡的付款文字還是舊的信用卡版本，恢復前要先改寫，否則 `check_home.py` 會擋。
+
 ## 回滾
 
 合併時用 `git merge --no-ff home-v2`，整批就是一個合併提交，回滾只要：

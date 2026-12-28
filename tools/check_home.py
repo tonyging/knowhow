@@ -139,6 +139,16 @@ def source():
         for bad in H.BANNED:
             check(bad not in text, f"{rel} 有「{bad}」")
 
+    # 2026-12-28 定案：不在官網收錢，付款只寫匯款。題庫的 keywords 是用來比對客人打的字，不會顯示，所以放過
+    bank = (ROOT / "home" / "need-bank.js").read_text(encoding="utf-8")
+    texts = {p: (ROOT / p.strip("/") / "index.html").read_text(encoding="utf-8") for p in dict.fromkeys(PAGES + ["/shop/"])}
+    texts["llms.txt"] = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    texts["home/need-bank.js"] = re.sub(r'"keywords":\[[^\]]*\]', "", bank)
+    texts.update({p.name: p.read_text(encoding="utf-8") for p in (ROOT / "home").rglob("*.js") if p.name != "need-bank.js"})
+    for name, text in texts.items():
+        for bad in ("TapPay", "信用卡", "刷卡", "Apple Pay"):
+            check(bad.lower() not in text.lower(), f"{name} 還有「{bad}」")
+
     # 官網不先報價：各頁的文字、meta 與結構化資料都不能有金額。只放過 /about/ 的退款條款彈窗（條款本文）
     for path in PAGES[1:] + ["/shop/"]:
         text = (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")

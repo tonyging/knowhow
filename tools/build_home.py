@@ -143,6 +143,7 @@ def main():
                 text = strip_js_comments(text)
                 if ref == "need-bank.js":
                     text = re.sub(r',\s*"src":\s*"[^"]*"', "", text)  # 題目出處是內部備註，頁面用不到
+                    text = text.replace("要不要讓客人線上刷卡？", "要不要讓客人線上付款？")  # 全站不寫刷卡；關鍵字照留，客人會這樣打
                 # JS 裡的圖片路徑是相對於頁面，正式站根目錄要有同名圖
                 for img in re.findall(r'["\'(](img/[^"\')]+)', text):
                     need((ROOT / img).is_file(), f"{ref} 用到的 {img} 不在正式站 repo")
