@@ -31,6 +31,9 @@ ANCHORS = ["top", "work", "services", "flow", "process", "portfolio", "works", "
 IN_VIEW = "a=>{const r=document.getElementById(a).getBoundingClientRect();return r.height>0&&r.top<innerHeight&&r.bottom>0}"
 # 試用版裡的假資料金額：檔案 → 寫死的字串（其他金額是程式跑出來的）
 FAKE_MONEY = {"home/armory.js": ["NT$0", "NT$300", "NT$1,200"], "home/apps/pos.js": ["NT$0"]}
+SAY = "我開美甲店，想讓客人線上預約"
+OA = "https://line.me/R/oaMessage/%40nuohao/?"
+ALLOWED = {"127.0.0.1", "cloud.umami.is", "fonts.googleapis.com", "fonts.gstatic.com"}
 fails, count = [], 0
 
 
@@ -184,12 +187,40 @@ def services(b):
             pg.close()
 
 
+def sent_text(pg):
+    """送出按鈕的連結 → 會帶進 LINE 對話框的文字。"""
+    href = pg.get_attribute(".nd-main .nd-send", "href")
+    check(href.startswith(OA), f"送出按鈕不是 LINE 對話框連結：{href[:80]}")
+    return urllib.parse.unquote(href[len(OA):])
+
+
+def hub(b):
+    """手機的維運監控試用版：四張卡的數字＋單位都要在卡片裡，連最寬的數值也要放得下。"""
+    for w in (375, 390):
+        pg = b.new_page(viewport={"width": w, "height": 812 if w == 375 else 844})
+        pg.goto(BASE + "/")
+        pg.wait_for_timeout(1200)
+        pg.click('#tags button[data-id="hub"]')
+        pg.wait_for_timeout(700)
+        if w == 390:
+            pg.screenshot(path=str(SHOTS / "home-390-hub.png"))
+        for label, vals in (("原本的數值", None), ("最寬的數值", ["888", "ms"]), ("最寬的秒數", ["88.8", "秒"])):
+            r = pg.evaluate("""v=>[...document.querySelectorAll('#frame .xh-hub .xh-src')].map(c=>{
+              const s=c.querySelector('.xh-num strong'),u=c.querySelector('.xh-num small');
+              if(v){s.textContent=v[0];u.textContent=v[1]}
+              const b=c.getBoundingClientRect(),k=[s,u].map(n=>n.getBoundingClientRect());
+              return Math.max(...k.map(x=>x.right))-b.right<=0&&Math.min(...k.map(x=>x.left))-b.left>=0&&k.every(x=>x.width>0&&x.bottom<=b.bottom)})""", vals)
+            check(r == [True] * 4, f"{w} 監控卡{label}超出卡片 {r}")
+        pg.close()
+
+
 def home(b):
     about = (ROOT / "about" / "index.html").read_text(encoding="utf-8")
     want_id = re.search(r'data-website-id="([^"]+)"', about).group(1)
     for w, h in SIZES:
         pg = b.new_page(viewport={"width": w, "height": h})
-        log = watch(pg)
+        log, hosts = watch(pg), set()
+        pg.on("request", lambda r, hosts=hosts: hosts.add(urllib.parse.urlsplit(r.url).hostname) if r.url.startswith("http") else None)
         pg.goto(BASE + "/")
         pg.wait_for_timeout(1500)
         if w == SIZES[0][0]:
@@ -224,31 +255,68 @@ def home(b):
             check(max(cut) <= 1, f"{w} {name} 內容被裁 {cut}")
         tags.first.click()
 
-        # 需求層：選類別 → 三題 → 送出連結帶到需求單
-        pg.locator(".nd-opt").nth(1).click()
-        kind = pg.locator(".nd-opt").nth(1).inner_text()
+        # 需求層：一句話 → 3～5 題 → 逐題作答 → 送出連結帶原句。umami 換成記錄用的假物件，全程真的用滑鼠點
+        pg.evaluate("window.__ev=[];window.umami={track:(n,x)=>__ev.push([n,x||null])};void 0")
+        check(not pg.locator(".nd-out").is_visible(), f"{w} 還沒輸入就出現題目")
+        pg.click(".nd-go")
+        check(not pg.locator(".nd-out").is_visible(), f"{w} 空白也能開始")
+        pg.evaluate("__ev.length=0")
+        pg.fill(".nd-say", SAY)
+        pg.click(".nd-go")
+        pg.wait_for_timeout(900)
         qs, ans = pg.locator(".nd-qt").all_inner_texts(), []
-        for _ in range(3):
-            c = pg.locator(".nd-open .nd-chip").first
-            ans.append(c.inner_text())
-            c.click()
-        href = pg.get_attribute(".nd-main .nd-send", "href")
-        head = "https://line.me/R/oaMessage/%40nuohao/?"
-        got = urllib.parse.unquote(href[len(head):])
-        check(href.startswith(head) and kind in got and all(q in got and a in got for q, a in zip(qs, ans)), f"{w} 送出連結沒帶到需求單：{got}")
-
-        # 追蹤事件：換掉 umami 之後逐一點，不離開本頁
-        pg.evaluate("""()=>{window.__ev=[];window.umami={track:n=>__ev.push(n)};
-          document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});
-          for(const s of ['.cd-more','.cd-cta a','.nd-opt[data-id=pos]','.nd-main .nd-send','.ft nav a'])document.querySelectorAll(s).forEach(a=>a.click())}""")
+        check(3 <= len(qs) <= 5, f"{w} 出了 {len(qs)} 題")
+        check("歸類：預約排班" in pg.inner_text(".nd-main .nd-rows"), f"{w} 「{SAY}」沒有歸到預約排班")
+        for n in range(len(qs)):
+            check(pg.locator(".nd-open .nd-qt").inner_text() == qs[n], f"{w} 第 {n + 1} 題沒有接著打開")
+            if n == 1:  # 第二題自己打
+                ans.append("自己打的答案")
+                pg.fill(".nd-open .nd-write", ans[-1])
+                pg.click(".nd-open .nd-ok")
+            else:
+                c = pg.locator(".nd-open .nd-chip").first
+                ans.append(c.inner_text())
+                c.click()
+            pg.wait_for_timeout(200)
+        check(pg.locator(".nd-open").count() == 0, f"{w} 答完題目沒有收合")
+        got = sent_text(pg)
+        check(SAY in got and all(f"{q} → {a}" in got for q, a in zip(qs, ans)), f"{w} 送出連結沒帶到原句或答案：{got}")
+        pg.evaluate("document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});void 0")
+        pg.click(".nd-main .nd-send")
         ev = pg.evaluate("__ev")
-        for e in ["hero-more", "hero-need-cta", "need-kind-pos", "need-send-line", *H.FOOT.values(), "footer-privacy"]:
+        for e in ("need-start", "need-ask", "need-send-line"):
+            check([x[0] for x in ev].count(e) == 1, f"{w} 事件 {e} 不是剛好一次：{ev}")
+        check(["need-ask", {"kind": "book", "via": "local"}] in ev, f"{w} need-ask 內容不對：{ev}")
+        check(SAY not in json.dumps(ev, ensure_ascii=False) and "自己打的答案" not in json.dumps(ev, ensure_ascii=False), f"{w} 統計事件帶了客人寫的內容")
+
+        # 亂打一句歸「其他」，仍然有題目可答
+        pg.fill(".nd-say", "哈囉啊啊啊 zzz")
+        pg.click(".nd-go")
+        pg.wait_for_timeout(700)
+        check("歸類：其他" in pg.inner_text(".nd-main .nd-rows") and 3 <= pg.locator(".nd-qt").count() <= 5, f"{w} 亂打一句沒有歸到其他")
+        check("哈囉啊啊啊 zzz" in sent_text(pg) and SAY not in sent_text(pg), f"{w} 改句子後送出連結沒更新")
+
+        # 其餘追蹤事件
+        pg.evaluate("""()=>{__ev.length=0;
+          for(const s of ['.cd-more','.cd-cta a','.ft nav a'])document.querySelectorAll(s).forEach(a=>a.click())}""")
+        ev = [x[0] for x in pg.evaluate("__ev")]
+        for e in ["hero-more", "hero-need-cta", *H.FOOT.values(), "footer-privacy"]:
             check(ev.count(e) == 1, f"{w} 事件 {e} 送了 {ev.count(e)} 次")
         check(not log["err"], f"{w} 首頁操作時主控台錯誤 {log['err'][:3]}")
         check(overflow(pg) <= 0, f"{w} 首頁操作後橫向溢出")
+        check(not (hosts - ALLOWED), f"{w} 首頁對外部發了請求 {hosts - ALLOWED}")
 
+        # 截圖：需求層停在已輸入一句、問到第 2 題
         pg.goto(BASE + "/")
         pg.wait_for_timeout(1500)
+        if w == 390:
+            pg.screenshot(path=str(SHOTS / "home-390-top.png"))
+        pg.fill(".nd-say", SAY)
+        pg.click(".nd-go")
+        pg.wait_for_timeout(900)
+        pg.locator(".nd-open .nd-chip").first.click()
+        pg.evaluate("document.activeElement.blur();scrollTo({top:0,behavior:'instant'})")
+        pg.wait_for_timeout(900)
         pg.screenshot(path=str(SHOTS / f"home-{w}.png"), full_page=True)
         pg.close()
 
@@ -358,6 +426,7 @@ def main():
         source()
         pages_and_links(b)
         services(b)
+        hub(b)
         home(b)
         about(b)
         b.close()

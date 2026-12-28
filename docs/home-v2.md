@@ -18,7 +18,7 @@ README 裡寫「`index.html` 是手寫的中文原稿」的地方，現在指的
 - `/about/#privacy`、`/about/#terms` 會直接打開對應的彈窗。
 - 舊首頁的段落連結（`/#portfolio` 等）會自動轉到 `/about/#…`，名單由 `build_home.py` 依 `/about/` 的 id 產生；`#need`、`#more` 是新首頁自己的，不轉。
 - 泰文、日文版仍然隱藏，來源改成 `about/index.html`，要加回來時會產生在 `about/th/`、`about/ja/`。新首頁只有中文。
-- 後端網址 `window.NH_INTAKE_API` 沒有設定，需求單用 LINE 對話框連結送出。之後接上後端時，隱私說明的「本站不另外儲存」要跟著改。
+- 後端網址 `window.NH_INTAKE_API` 沒有設定，需求單在瀏覽器裡用關鍵字挑題（題庫 `home/need-bank.js`），再用 LINE 對話框連結送出。接上後端那天要改隱私條文，見下面。
 
 ## 驗證
 
@@ -33,6 +33,21 @@ py -X utf8 tools/check_home.py
 ## 官網不先報價
 
 首頁、`/about/`、服務頁、案例頁的文字與結構化資料都不寫金額，`check_home.py` 會擋。例外只有 `/about/` 的退款條款彈窗（條款本文）。
+
+## 接上後端（window.NH_INTAKE_API）那天要同步改的隱私條文
+
+現在沒有後端，`about/index.html` 隱私說明寫的「內容只留在你的瀏覽器裡，本站不另外儲存」是事實，不要提前改。設定 `window.NH_INTAKE_API` 的同一次上線，把「需求單」那一條換成下面這段：
+
+```
+<li><strong>需求單：</strong>按下「開始問我」時，你寫的那句話會送到本站的後端，再交給 Anthropic 的 AI 服務，用來挑選接下來要問的問題；我們不會要求你在這裡填姓名或電話，也請不要寫進去。按下「用 LINE 送出需求單」時，會先請你用 LINE 登入，需求單的內容再送到諾豪的 LINE 官方帳號。</li>
+```
+
+貼上前要先跟後端的實際行為對一次：
+
+- 那句話和需求單在後端存不存、存多久，寫進條文。
+- LINE 登入會拿到哪些資料（例如 LINE 顯示名稱、使用者識別碼），寫進條文。
+- 後端連不上時會退回瀏覽器挑題＋LINE 對話框，這時內容不經過後端。
+- `tools/build_home.py` 的 `BANNED` 擋了 `NH_INTAKE_API=`，`tools/check_home.py` 也檢查它沒有值、首頁沒有對外請求，三處要一起改。
 
 ## 恢復購買頁
 

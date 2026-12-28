@@ -155,10 +155,11 @@ if(/^#(terms|privacy|work|services|flow|process|portfolio|works|care|care-plans|
   <div class="nd-in">
     <div class="nd-main">
       <h2 class="nd-h2"><span>把需求丟過來，</span><span>當場看我們會多問什麼。</span></h2>
-      <p class="nd-label" id="nd-pick">你想做的</p>
-      <div class="nd-opts" role="group" aria-labelledby="nd-pick"></div>
-      <input class="nd-input" type="text" maxlength="200" aria-label="補充" placeholder="還有想補充的，可不填">
-      <div class="nd-out">
+      <div class="nd-box">
+        <textarea class="nd-say" rows="1" maxlength="200" aria-label="你想做的事" placeholder="例：我開美甲店，想讓客人自己在 LINE 預約"></textarea>
+        <button class="nd-go" type="button" data-track="need-start">開始問我</button>
+      </div>
+      <div class="nd-out" hidden>
         <ol class="nd-asks"></ol>
         <div class="nd-form">
           <div class="nd-sheet"><h3 class="nd-title">需求單</h3><dl class="nd-rows" aria-live="polite"></dl></div>
@@ -194,6 +195,7 @@ if(/^#(terms|privacy|work|services|flow|process|portfolio|works|care|care-plans|
 <script src="home/apps/pos.js"></script>
 <script src="home/apps/hub.js"></script>
 <script src="home/armory.js"></script>
+<script src="home/need-bank.js"></script>
 <script src="home/need.js"></script>
 <script>
 /* 成效追蹤：點擊帶有 data-track 的元素時送出事件。分析腳本未載入時什麼都不會發生。 */

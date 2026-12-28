@@ -65,9 +65,9 @@
   .xh-hub .xh-src{padding:8px;border-radius:14px;gap:7px}
   .xh-hub .xh-l,.xh-hub .xh-ok u,.xh-hub .xh-src footer{display:none}
   .xh-hub .xh-s{display:inline}
-  .xh-hub .xh-num strong{font-size:28px}
-  .xh-hub .xh-num{gap:3px}
-  .xh-hub .xh-num small{font-size:11px}
+  .xh-hub .xh-num strong{font-size:clamp(14px,5.6cqw,28px)}
+  .xh-hub .xh-num{gap:2px}
+  .xh-hub .xh-num small{font-size:clamp(9px,2.8cqw,11px)}
   .xh-hub .xh-ticks{gap:1px;height:12px}
   .xh-hub .xh-ticks i{border-radius:1px}
   .xh-hub .xh-conv{border-radius:14px;padding:8px 10px 4px}
