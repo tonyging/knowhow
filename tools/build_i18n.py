@@ -1,10 +1,12 @@
-"""從中文原稿 index.html 產生泰文（th/）與日文（ja/）版本。
+"""從中文原稿 about/index.html 產生泰文（about/th/）與日文（about/ja/）版本。
 
-中文 index.html 是唯一的內容來源，直接手動編輯它；其他語言一律由本腳本產生，不要手改。
+根目錄首頁（tools/build_home.py 產生）只有中文，不經過這支腳本。
+
+中文 about/index.html 是唯一的內容來源，直接手動編輯它；其他語言一律由本腳本產生，不要手改。
 翻譯放在 tools/translations.py。
 
 用法：
-  py tools/build_i18n.py            # 檢查翻譯是否涵蓋所有單位，並產生 th/index.html、ja/index.html、sitemap.xml、校對稿
+  py tools/build_i18n.py            # 檢查翻譯是否涵蓋所有單位，並產生 about/th/、about/ja/、sitemap.xml、校對稿
   py tools/build_i18n.py --check    # 只檢查，不輸出
 
 需要 beautifulsoup4：py -m pip install beautifulsoup4
@@ -17,11 +19,14 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_pages as P  # noqa: E402
 import i18n_units as U  # noqa: E402
+import site_config as S  # noqa: E402
 from translations import PAIRS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://tonyging.github.io/knowhow/"
+SRC = ROOT / "about"
+BASE = S.SITE + "/about/"
 
 LANGS = {
     "th": {
@@ -156,7 +161,7 @@ def build(lang, cfg, src_html, tr):
     for el in soup.find_all(True):
         for a in ("src", "href"):
             v = el.get(a)
-            if v in ("logo.png", "og.png"):
+            if v and not re.match(r"[a-z][a-z0-9+.-]*:|[#/]", v):
                 el[a] = "../" + v
     hrefs = {"zh": "../", "th": "../th/", "ja": "../ja/"}
     hrefs[lang] = "./"
@@ -193,23 +198,6 @@ def build(lang, cfg, src_html, tr):
     return str(soup)
 
 
-def write_sitemap():
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    pages = [("", "zh-Hant-TW"), ("th/", "th"), ("ja/", "ja")]
-    for path, _ in pages:
-        xml.append("  <url>")
-        xml.append(f"    <loc>{BASE}{path}</loc>")
-        for p2, lg in pages:
-            xml.append(f'    <xhtml:link rel="alternate" hreflang="{lg}" href="{BASE}{p2}"/>')
-        xml.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}"/>')
-        xml.append("    <changefreq>monthly</changefreq>")
-        xml.append(f"    <priority>{'1.0' if path == '' else '0.8'}</priority>")
-        xml.append("  </url>")
-    xml.append("</urlset>")
-    (ROOT / "sitemap.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
-
-
 def write_review(units, tr_all):
     d = ROOT / "i18n"
     d.mkdir(exist_ok=True)
@@ -230,7 +218,7 @@ def write_review(units, tr_all):
 
 def main():
     check = "--check" in sys.argv
-    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    src = (SRC / "index.html").read_text(encoding="utf-8")
     units = U.all_units(src)
     tr_all, errors, uncovered = resolve(units)
     if errors:
@@ -248,11 +236,11 @@ def main():
         return
     for lg, cfg in LANGS.items():
         out = build(lg, cfg, src, tr_all[lg])
-        d = ROOT / lg
+        d = SRC / lg
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(out, encoding="utf-8")
-        print(f"已產生 {lg}/index.html")
-    write_sitemap()
+        print(f"已產生 about/{lg}/index.html")
+    P.build_sitemap()
     write_review(units, tr_all)
     print("已更新 sitemap.xml 與 i18n/review-*.md")
 

@@ -1,0 +1,86 @@
+/* 首屏下方「把需求丟過來」— 前綴 nd-。沿用 card.css 的品牌淺色變數；直角、細線、粗細線分隔 */
+html{scroll-behavior:smooth}
+.nd{position:relative;min-height:100dvh;border-top:2px solid var(--ink);background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/26px 26px var(--bg)}
+.nd-in{max-width:1520px;margin:0 auto;padding:clamp(32px,6vh,72px) clamp(16px,4.5vw,64px) clamp(40px,7vh,80px)}
+.nd [hidden]{display:none}
+.nd-h2{margin:0 0 clamp(20px,4vh,40px);font-size:clamp(26px,3.2vw,46px);line-height:1.35;font-weight:900;letter-spacing:.02em}
+.nd-h2 span{display:inline-block}
+.nd-label{margin:0 0 10px;font-size:16px;font-weight:500;letter-spacing:.08em;color:var(--muted)}
+.nd-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line-s);background:var(--card)}
+.nd-opt{min-height:60px;padding:10px 16px;border:0;border-right:1px solid var(--line-s);border-bottom:1px solid var(--line-s);border-radius:0;background:var(--card);color:var(--ink);font:700 17px/1.4 var(--sans);text-align:left;transition:background-color .2s,color .2s}
+.nd-opt:hover{background:var(--soft)}
+.nd-opt[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+.nd :is(button,input,a):focus-visible{border-radius:0}
+.nd-input,.nd-write{display:block;width:100%;min-width:0;min-height:54px;padding:0 16px;border:1px solid var(--line-s);border-radius:0;background:var(--card);color:var(--ink);font:400 17px/1.4 var(--sans)}
+.nd-input{margin-top:14px}
+.nd-input::placeholder,.nd-write::placeholder{color:var(--muted)}
+
+.nd-out{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:clamp(24px,3.6vw,56px);margin-top:clamp(28px,5vh,52px)}
+/* 左：三個問題，一次打開一題 */
+.nd-asks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.nd-ask+.nd-ask{border-top:1px solid var(--line-s)}
+.nd-q{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:baseline;width:100%;min-height:64px;padding:16px 0;border:0;background:transparent;color:var(--ink);font:700 19px/1.5 var(--sans);text-align:left}
+.nd-q:hover .nd-qt{color:var(--green)}
+.nd-num{font:700 16px/1 var(--mono);color:var(--green)}
+.nd-ans{grid-column:2;font-size:16px;font-weight:500;color:var(--green);overflow-wrap:anywhere}
+.nd-ans:empty,.nd-open .nd-ans{display:none}
+.nd-open .nd-q{font-size:clamp(21px,2.1vw,28px)}
+.nd-body{padding:0 0 18px 28px;animation:nd-fade .35s var(--ease) both}
+.nd-chips{display:flex;flex-wrap:wrap;gap:10px}
+.nd-chip,.nd-ok{min-height:52px;padding:0 22px;border:1px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);font:700 17px/1.4 var(--sans);transition:background-color .2s,color .2s}
+.nd-chip:hover,.nd-ok:hover{background:var(--soft)}
+.nd-chip[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:var(--on-green)}
+.nd-own{display:flex;margin-top:12px}
+.nd-write{flex:1}
+.nd-ok{flex:none;border-left:0;min-height:54px}
+.nd-skip{min-height:48px;margin-top:6px;padding:0;border:0;background:transparent;color:var(--muted);font:500 16px/1.4 var(--sans);text-decoration:underline;text-underline-offset:6px}
+.nd-skip:hover{color:var(--green)}
+@keyframes nd-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 右：需求單，公司表單樣式 */
+.nd-form{min-width:0;scroll-margin-top:12px}
+.nd-sheet{border:2px solid var(--ink);background:var(--card)}
+.nd-title{margin:0;padding:12px 16px;border-bottom:2px solid var(--ink);font-size:20px;line-height:1.4;font-weight:900;letter-spacing:.5em;text-align:center}
+.nd-rows{margin:0}
+.nd-row{display:grid;grid-template-columns:76px minmax(0,1fr)}
+.nd-row+.nd-row{border-top:1px solid var(--line-s)}
+.nd-row dt{padding:12px 14px;border-right:1px solid var(--line-s);font-size:16px;line-height:1.6;color:var(--muted)}
+.nd-row dd{margin:0;min-height:50px;padding:12px 14px;font-size:17px;line-height:1.6;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+.nd-row dd.nd-empty{font-weight:400;color:var(--muted)}
+.nd-row.nd-qa{grid-template-columns:minmax(0,1fr)}
+.nd-qa dt{padding-bottom:0;border-right:0}
+.nd-qa dd{min-height:44px;padding-top:2px}
+.nd-row.nd-ours{border-top:2px solid var(--ink)}
+.nd-ours dt{color:var(--green);font-weight:700}
+.nd-acts{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:14px}
+.nd-send,.nd-friend{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 24px;background:var(--green);color:var(--on-green);font-size:18px;font-weight:700;letter-spacing:.04em;text-align:center;text-decoration:none;transition:background-color .2s}
+.nd-send:hover,.nd-friend:hover{background:var(--ink)}
+.nd-send[aria-busy="true"]{cursor:wait;opacity:.7}
+.nd-fail{margin:4px 0 0;font-size:16px;font-weight:700;text-align:center}
+.nd-try,.nd-again{align-self:center;min-height:48px;padding:0;border:0;background:transparent;color:var(--ink);font:700 17px/1.4 var(--sans);text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:7px}
+.nd-try:hover,.nd-again:hover{color:var(--green)}
+
+/* 送出後回到本頁 */
+.nd-done{max-width:640px;margin:0 auto}
+.nd-done .nd-sheet{margin-bottom:14px}
+.nd-friend,.nd-resend{margin-bottom:8px}
+.nd-done .nd-again{display:block;margin:0 auto}
+
+@media (max-width:899px){
+  .nd-h2{font-size:clamp(26px,7.4vw,36px)}
+  .nd-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nd-opt{min-height:62px;padding:8px 12px;font-size:16px}
+  .nd-out{grid-template-columns:minmax(0,1fr)}
+  .nd-q{font-size:18px}
+  .nd-open .nd-q{font-size:21px}
+  .nd-body{padding-left:0}
+  .nd-chip{flex:1 1 auto;padding:0 14px}
+  /* 四個答案排成兩欄等寬，不讓第四個掉成一整排 */
+  .nd-chips:has(>:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* 捲到需求層時收掉首屏的固定底列，免得蓋住內容 */
+  body.nd-on .cd-cta{visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .nd-body{animation:none}
+}

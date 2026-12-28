@@ -1,4 +1,4 @@
-"""列出 index.html（中文原稿）裡所有需要翻譯的單位。
+"""列出 about/index.html（中文原稿）裡所有需要翻譯的單位。
 
 翻譯單位有三種：
   1. 區塊文字：只含文字與行內標籤（b、br、span、i、small、strong）的元素，鍵為它的 innerHTML。
@@ -121,7 +121,7 @@ def all_units(html: str):
 
 
 if __name__ == "__main__":
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = (ROOT / "about" / "index.html").read_text(encoding="utf-8")
     units = all_units(html)
     print(f"單位數：{len(units)}")
     langs = sys.argv[1:]

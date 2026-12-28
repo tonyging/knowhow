@@ -1,0 +1,14 @@
+/* 小入口：想看作品、服務、流程、條款的人才點；不搶首屏 */
+.cd-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cd-more{font:500 14px/1 var(--sans);color:var(--muted);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line-s);white-space:nowrap}
+.cd-more:hover,.cd-more:focus-visible{color:var(--ink);border-color:var(--ink);outline:0}
+.ft{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:22px clamp(20px,4.4vw,64px) 28px;border-top:1px solid var(--line-s);background:var(--bg);font-family:var(--sans)}
+.ft>span{font-size:14px;color:var(--muted);letter-spacing:.08em}
+.ft nav{display:flex;gap:28px;flex-wrap:wrap}
+.ft a{font-size:16px;font-weight:700;color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line-s)}
+.ft a:hover,.ft a:focus-visible{color:var(--green);border-color:var(--green);outline:0}
+@media (max-width:899px){
+  .ft{flex-direction:column;align-items:stretch;gap:6px;padding:20px 20px 48px}
+  .ft nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .ft a{padding:14px 0}
+}

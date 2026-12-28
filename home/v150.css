@@ -1,0 +1,54 @@
+/* 首屏主張改版：主標兩行＋三組對照（你講的／我們多做的） */
+.cd-h1.v150{font-size:clamp(26px,min(2.85vw,6vh),46px);line-height:1.32;letter-spacing:.01em}
+.cd-h1.v150 span{display:block;white-space:nowrap}
+.cd-pairs{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.cd-pairs th{font:500 14px/1 var(--sans);color:var(--muted);text-align:left;padding:10px 0 8px;letter-spacing:.08em}
+.cd-pairs td{padding:13px 0;border-top:1px solid var(--line-s);vertical-align:top;font-size:17px;line-height:1.5}
+.cd-pairs th:first-child,.cd-pairs td:first-child{width:38%;padding-right:16px}
+.cd-pairs td:first-child{color:var(--muted)}
+.cd-pairs td:last-child{color:var(--ink);font-weight:700}
+.cd-pairs tbody tr:last-child td{border-bottom:1px solid var(--line-s)}
+@media (min-width:900px) and (max-height:720px){.cd-pairs td{padding:8px 0;font-size:15px}.cd-pairs th{padding:6px 0}}
+@media (max-width:899px){
+  .cd-h1.v150{font-size:clamp(22px,6.6vw,30px)}
+  .cd-pairs td{font-size:15px;padding:9px 0}
+  .cd-pairs th{font-size:13px;padding:8px 0 6px}
+}
+.cd-me{min-width:0}
+/* 手機版重排：留白加大、對照改上下疊、試用版加高、拿掉看不清的縮圖列 */
+@media (max-width:899px){
+  .cd{gap:22px;padding:22px 20px 100px}
+  .cd-h1.v150{font-size:min(6.7vw,30px);line-height:1.5;margin-top:6px}
+  .cd-pairs,.cd-pairs tbody,.cd-pairs tr,.cd-pairs td{display:block;width:auto}
+  .cd-pairs thead{display:block}
+  .cd-pairs thead tr{display:flex;gap:8px;padding:10px 0 8px}
+  .cd-pairs th{display:block;width:auto!important;padding:0!important;font-size:13px}
+  .cd-pairs th:first-child::after{content:" →"}
+  .cd-pairs tbody tr{padding:14px 0;border-top:1px solid var(--line-s)}
+  .cd-pairs tbody tr:last-child{border-bottom:1px solid var(--line-s)}
+  .cd-pairs td{border:0!important;padding:0!important}
+  .cd-pairs td:first-child{width:auto!important;font-size:15px;line-height:1.5}
+  .cd-pairs td:first-child::before{content:"「"}
+  .cd-pairs td:first-child::after{content:"」"}
+  .cd-pairs td:last-child{font-size:18px;line-height:1.5;margin-top:4px}
+  .cd-tags{margin:0 -20px;padding:0 20px;gap:18px}
+  .cd-tags button{font-size:16px}
+  .cd-demo .ar-frame{height:400px}
+  .cd-thumbs{display:none}
+  .cd-cap{font-size:15px}
+  .cd-cta{padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+}
+@media (max-width:899px){
+  .cd{min-height:0;padding-bottom:36px}
+  .cd-demo{display:flex;flex-direction:column;gap:10px}
+}
+/* 標籤：桌機是一排 #標籤；手機改成 5×2 的格子，全部看得到、不用橫向滑 */
+.cd-tags .tg-s{display:none}
+@media (max-width:899px){
+  .cd-tags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:0;overflow:visible;border-top:1px solid var(--line-s);border-left:1px solid var(--line-s)}
+  .cd-tags .tg-l{display:none}
+  .cd-tags .tg-s{display:block}
+  .cd-tags button{font-size:15px;font-weight:700;line-height:1;padding:0;min-height:46px;border:0;border-right:1px solid var(--line-s);border-bottom:1px solid var(--line-s);color:var(--ink);background:transparent;white-space:nowrap}
+  .cd-tags button:hover{border-color:var(--line-s)}
+  .cd-tags button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--line-s)}
+}

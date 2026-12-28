@@ -7,7 +7,7 @@
 
 會做的事：
 1. 寫 CNAME（內容為網域）
-2. 把 index.html、llms.txt、robots.txt、sitemap.xml、tools/site_config.py 裡的舊網站網址
+2. 把 index.html、about/index.html、llms.txt、robots.txt、sitemap.xml、tools/site_config.py 裡的舊網站網址
    （目前的 SITE，例如 https://tonyging.github.io/knowhow）換成 https://<網域>
    只換「網站自己」的網址；連到 demo-booking／demo-coffee 的網址不會動
 3. Umami 的 data-domains 改成「<網域>,tonyging.github.io」
@@ -23,7 +23,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import site_config as S  # noqa: E402
 
-FILES = ["index.html", "llms.txt", "robots.txt", "sitemap.xml", os.path.join("tools", "site_config.py")]
+FILES = ["index.html", os.path.join("about", "index.html"), "llms.txt", "robots.txt", "sitemap.xml", os.path.join("tools", "site_config.py")]
 OLD_DOMAIN_ATTR = f'data-domains="{S.UMAMI_DOMAINS}"'
 
 

@@ -7,6 +7,7 @@
 - 樣式：assets/page.css；截圖燈箱：assets/lightbox.js（都是手寫，不是產生的）
 - 輸出：services/<slug>/index.html、work/<slug>/index.html、shop/index.html、sitemap.xml
 - 只用標準函式庫。輸出檔可以隨時重跑覆蓋，不要手動修改。
+- 服務、作品、流程、退款這些段落在 /about/（about/index.html，手寫）；根目錄首頁由 tools/build_home.py 產生。
 """
 import html
 import json
@@ -26,6 +27,7 @@ import site_config as S  # noqa: E402
 
 SERVICES = {s["slug"]: s for s in C.SERVICES}
 WORKS = {w["slug"]: w for w in C.WORKS}
+ABOUT = "about/"  # 服務、作品、流程、退款等段落所在的頁
 
 # 這幾個是版面用的輔助資料，不屬於頁面主要文字
 SERVICE_TYPE = {
@@ -323,7 +325,7 @@ def footer():
       <a class="pg-brand" href="../../"><img src="../../logo.png" width="34" height="34" alt=""><span>諾豪資訊</span></a>
       <p>把專業知識，變成可以直接使用的成品。</p>
       <p>負責人：阿金，全端工程師。參與過全國性公共服務系統開發，現在專做小店的網站、預約系統與 LINE 官方帳號。</p>
-      <p><a class="pg-u" href="../../#refund">付款方式與退款政策</a></p>
+      <p><a class="pg-u" href="../../{ABOUT}#refund">付款方式與退款政策</a></p>
     </div>
     <nav class="pg-foot-col" aria-label="服務說明"><h2>服務說明</h2><ul>{sv}</ul></nav>
     <nav class="pg-foot-col" aria-label="案例"><h2>案例</h2><ul>{wk}</ul></nav>
@@ -367,7 +369,7 @@ def build_service(s):
     url = url_service(slug)
     n = 1
     parts = []
-    parts.append(crumb("服務與價格", "#work", s["short"]))
+    parts.append(crumb("服務與價格", ABOUT + "#work", s["short"]))
     parts.append(hero(n, s["en"], s["h1"]))
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in s["facts"])
     parts.append(f"""<section class="pg-card pg-answer pg-rise" aria-label="簡短回答">
@@ -433,7 +435,7 @@ def build_service(s):
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            crumb_ld("服務與價格", S.SITE + "/#work", s["short"], url),
+            crumb_ld("服務與價格", S.SITE + "/" + ABOUT + "#work", s["short"], url),
             webpage_ld(url, s["title"], s["description"]),
             {
                 "@type": "Service",
@@ -570,7 +572,7 @@ def build_work(w):
     sv = SERVICES[w["service"]]
     n = 1
     parts = []
-    parts.append(crumb("作品範例", "#portfolio", WORK_SHORT[slug]))
+    parts.append(crumb("作品範例", ABOUT + "#portfolio", WORK_SHORT[slug]))
     parts.append(hero(n, w["en"], w["h1"], w["kind"], case_art(slug)))
     btns = ""
     for i, (name, href) in enumerate(w["links"]):
@@ -604,7 +606,7 @@ def build_work(w):
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            crumb_ld("作品範例", S.SITE + "/#portfolio", WORK_SHORT[slug], url),
+            crumb_ld("作品範例", S.SITE + "/" + ABOUT + "#portfolio", WORK_SHORT[slug], url),
             webpage_ld(url, w["title"], w["description"]),
             {
                 "@type": "CreativeWork",
@@ -632,7 +634,7 @@ def build_manual_work(w):
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            crumb_ld("作品範例", S.SITE + "/#portfolio", w["short"], url),
+            crumb_ld("作品範例", S.SITE + "/" + ABOUT + "#portfolio", w["short"], url),
             webpage_ld(url, w["title"], w["description"]),
             {
                 "@type": "CreativeWork",
@@ -713,7 +715,7 @@ def build_shop():
     price_txt = f"NT${p['price']:,}"
     pay_url = (getattr(S, "SHOP_PAY_URL", "") or "").strip()
     parts = []
-    parts.append(crumb("服務與價格", "#services", "線上購買"))
+    parts.append(crumb("服務與價格", ABOUT + "#services", "線上購買"))
     parts.append(hero(1, sh["en"], sh["h1"], sh["badge"]))
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in sh["facts"])
     parts.append(f"""<section class="pg-card pg-answer pg-rise" aria-label="簡短回答">
@@ -831,7 +833,7 @@ def build_shop():
       <p class="pg-text">{e(sh["refund_intro"])}</p>
       <ol class="pg-stages">{stages}</ol>
       <p class="pg-text pg-refund-via">{e(sh["refund_via"])}</p>
-      <a class="pg-u pg-strong" href="../../#refund" data-track="shop-refund-link">查看完整付款與退款政策 →</a>
+      <a class="pg-u pg-strong" href="../../{ABOUT}#refund" data-track="shop-refund-link">查看完整付款與退款政策 →</a>
     </div>
   </details></div>
 </section>""")
@@ -840,7 +842,7 @@ def build_shop():
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            crumb_ld("服務與價格", S.SITE + "/#services", "線上購買", url),
+            crumb_ld("服務與價格", S.SITE + "/" + ABOUT + "#services", "線上購買", url),
             webpage_ld(url, sh["title"], sh["description"]),
             {
                 "@type": "Product",
@@ -889,9 +891,10 @@ def lastmod(rel):
 
 
 def build_sitemap():
-    pages = [("/", "index.html")] + [(f"/services/{s['slug']}/", f"services/{s['slug']}/index.html") for s in C.SERVICES] \
+    pages = [("/", "index.html"), ("/about/", "about/index.html")] + [(f"/services/{s['slug']}/", f"services/{s['slug']}/index.html") for s in C.SERVICES] \
         + [(f"/work/{w['slug']}/", f"work/{w['slug']}/index.html") for w in C.WORKS] \
         + [(f"/work/{w['slug']}/", f"work/{w['slug']}/index.html") for w in MANUAL_WORKS] + [("/shop/", "shop/index.html")]
+    pages += [(f"/about/{lg}/", f"about/{lg}/index.html") for lg in ("th", "ja") if os.path.exists(os.path.join(ROOT, "about", lg, "index.html"))]
     rows = "".join(
         f"  <url>\n    <loc>{S.SITE}{path}</loc>\n    <lastmod>{lastmod(rel)}</lastmod>\n  </url>\n"
         for path, rel in pages)

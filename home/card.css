@@ -1,0 +1,102 @@
+/* 名片式首屏 — 前綴 cd-。載在 armory.css、wall.css 之後。首屏三塊：我是誰（左）、一套會動的系統（右）、聯絡 */
+.cd{min-height:100dvh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding:clamp(20px,3.4vw,48px) clamp(16px,4.5vw,64px);max-width:1520px;margin:0 auto;position:relative;isolation:isolate}
+.cd::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/26px 26px}
+.cd-me{display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);gap:clamp(14px,2.4vh,26px);align-content:start;min-width:0}
+.cd-h1{font-size:clamp(44px,6.4vw,104px);line-height:1.08;font-weight:900;letter-spacing:.02em;margin-top:clamp(4px,2vh,24px)}
+.cd-h1 span{display:block;white-space:nowrap}
+.cd-h1 span:last-child{color:var(--green)}
+
+.cd-lines{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.cd-lines li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:clamp(15px,1.25vw,18px);line-height:1.5;min-width:0}
+.cd-lines li:last-child{border-bottom:1px solid var(--line)}
+.cd-lines b{font-weight:700;white-space:nowrap}
+.cd-lines b::after{content:"｜";font-weight:400;color:var(--green);margin-left:12px}
+.cd-lines span{color:#C9D3CD;min-width:0}
+
+.cd-tags{display:flex;flex-wrap:wrap;gap:6px 14px}
+.cd-tags button{border:0;background:transparent;color:var(--green);font:700 16px/1.6 var(--sans);padding:2px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.cd-tags button:hover{border-color:var(--green)}
+.cd-tags button[aria-pressed="true"]{color:var(--ink);border-color:var(--green)}
+
+.cd-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;align-self:end}
+.cd-cta .ar-line{min-height:52px;padding:0 28px;font-size:17px}
+.cd-mail{color:var(--ink);font:500 16px/1 var(--mono);letter-spacing:.04em;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:6px}
+.cd-mail:hover{color:var(--green)}
+
+.cd-demo{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-height:0;min-width:0}
+.cd-demo .ar-frame{height:100%;max-height:none;box-shadow:0 40px 80px -44px rgba(0,0,0,.95)}
+.cd-cap{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;min-height:28px}
+.cd-cap em{font-style:normal;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--green);color:var(--on-green)}
+.cd-cap em[data-t="dim"]{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-s)}
+.ap-ord{min-height:0;overflow:hidden}
+
+@media (min-width:900px){.cd{height:100dvh;min-height:640px}}
+@media (max-width:899px){
+  .cd{display:flex;flex-direction:column;gap:12px;padding:14px 14px 92px}
+  .cd-me{display:contents}
+  .cd-h1{font-size:clamp(34px,10.4vw,56px);margin-top:0}
+  .cd-h1 span{display:inline}
+  .cd-lines li{padding:5px 0;font-size:14px;gap:8px}
+  .cd-lines b::after{margin-left:8px}
+  .cd-lines li:nth-child(n+4){display:none}
+  .cd-tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:14px;margin:0 -14px;padding:0 14px;flex:none}
+  .cd-tags::-webkit-scrollbar{display:none}
+  .cd-tags button{font-size:15px;flex:none}
+  .cd-demo{flex:none}
+  .cd-demo .ar-frame{height:min(52dvh,430px)}
+  .cd-cap{font-size:14px}
+  .cd-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line-s);gap:14px;flex-wrap:nowrap;justify-content:space-between}
+  .cd-cta .ar-line{min-height:48px;padding:0 22px;font-size:16px;flex:none}
+  .cd-mail{font-size:14px}
+}
+
+@media (min-width:900px){.cd-h1{font-size:clamp(40px,min(6.4vw,12.5vh),104px)}}
+@media (min-width:900px) and (max-height:720px){.cd-lines li{padding:6px 0;font-size:15px}.cd-me{gap:12px}.cd{padding-top:20px;padding-bottom:20px}}
+
+/* ===== 品牌淺色（brand/tokens.json 的 light 組） ===== */
+:root{--bg:#F3F1EA;--card:#FFFFFF;--ink:#17201B;--muted:#55605A;--green:#0E7A55;--on-green:#FFFFFF;--soft:#C7EBDA;--line:#E4E0D5;--line-s:#C7C2B3;--dot:#D8D3C5}
+.cd-lines span{color:var(--muted)}
+.cd-lines li{border-color:var(--line-s)}
+.cd-lines li:last-child{border-color:var(--line-s)}
+.ar-frame{background:#FFFFFF;--l-card:#FAF8F3;border:1px solid var(--line-s)}
+.cd-demo .ar-frame{box-shadow:0 30px 60px -40px rgba(23,32,27,.45)}
+.cd-cap em[data-t="dim"]{color:var(--muted)}
+.cd-demo{grid-template-rows:minmax(0,1.75fr) auto minmax(0,1fr)}
+.cd-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+.cd-thumbs .aw-tile{min-height:0;background:#FFFFFF;--l-card:#FAF8F3;border-color:var(--line-s)}
+.cd-thumbs .aw-tile:hover{border-color:var(--green)}
+.cd-thumbs .aw-tile>header{padding:6px 10px}
+.cd-thumbs .aw-tile>header strong{font-size:14px}
+.cd-thumbs .aw-tile>header em{font-size:11px;padding:1px 7px}
+/* 舊系統升級的示範：同一份資料，舊畫面換新畫面 */
+.ap-leg{grid-template-rows:auto minmax(0,1fr);gap:8px}
+.ap-leg .ap-seg{grid-template-columns:1fr 1fr}
+.ap-leg .ap-seg button{padding:7px 8px}
+.ap-oldui{background:#C0C0C0;border:2px solid;border-color:#fff #808080 #808080 #fff;color:#000;font:12px/1.55 var(--mono);display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;overflow:hidden}
+.ap-oldui header{background:#000080;color:#fff;padding:2px 6px;font-weight:700}
+.ap-oldui pre{margin:0;padding:6px 8px;font:inherit;white-space:pre;overflow:hidden}
+.ap-newui{display:grid;gap:6px;align-content:start;min-height:0;overflow:hidden}
+.ap-newui .ap-row{grid-template-columns:64px minmax(0,1fr) 46px auto}
+.ap-leg [hidden]{display:none}
+@media (max-width:899px){
+  .cd-demo .ar-frame{height:300px}
+  .cd-thumbs{height:104px;gap:6px}
+  .cd-thumbs .aw-tile>header{padding:4px 6px;flex-wrap:nowrap}
+  .cd-thumbs .aw-tile>header strong{font-size:12px}
+  .cd-thumbs .aw-tile>header em{display:none}
+  .cd-cta{background:var(--bg)}
+}
+@media (max-width:899px){
+  .cd{gap:9px}
+  .cd-thumbs{height:92px}
+  .ap-pay .ap-note{display:none}
+  .ap-pay .ap-ctl{gap:8px}
+  .ap-pay .ap-seg button{padding:6px 8px}
+  .ap-rec{padding:8px 12px;gap:2px;font-size:13px}
+  .ap-rec .tot{font-size:17px;padding-top:5px}
+  .ap-old{margin-top:2px;padding:5px 8px;font-size:12px}
+}
+@media (max-width:899px){.cd-demo .ar-frame{height:312px}.cd-thumbs{height:84px}}
+.ar-chrome b{color:#4CC59A}
+.ar-chrome b::before{background:#4CC59A}
+.ar-chrome i:nth-child(1){background:#4CC59A}
