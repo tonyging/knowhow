@@ -24,3 +24,5 @@ SHOP_PAY_URL = ""
 # 線上購買頁要不要上架。False＝/shop/ 只轉回首頁，頁尾與 sitemap 都不列（2026-12-28 下架）。
 # 恢復步驟見 docs/home-v2.md「恢復購買頁」。
 SHOP_LIVE = False
+# 需求層後端（Cloudflare Worker nuohao-need）：AI 挑題、記錄客人打的那句話。清空字串＝退回瀏覽器關鍵字挑題
+INTAKE_API = "https://nuohao-need.knowhow.workers.dev"

@@ -38,7 +38,7 @@ FOOT = {
 }
 
 # 不能出現在公開檔案裡的字（草圖註解裡的內部備註）
-BANNED = ["示範模式", "阿金", "879gqgah", "一人公司", "side-business", "來源：", "NH_INTAKE_API=", "實際問過", "通用骨架"]
+BANNED = ["示範模式", "阿金", "879gqgah", "一人公司", "side-business", "來源：", "實際問過", "通用骨架"]
 
 TRACK_JS = """<script>
 /* 成效追蹤：點擊帶有 data-track 的元素時送出事件。分析腳本未載入時什麼都不會發生。 */
@@ -155,6 +155,10 @@ def main():
     page = re.sub(r'\b(href|src)="([^"]*)"', move, page)
     need(len(files) >= 10, f"只找到 {len(files)} 個引用檔案")
 
+    if S.INTAKE_API:
+        tag = f'<script src="{OUT}/need.js"></script>'
+        need(page.count(tag) == 1, "找不到 need.js 的 script 標籤")
+        page = page.replace(tag, f'<script>window.NH_INTAKE_API="{S.INTAKE_API.rstrip("/")}"</script>\n' + tag)
     order = [page.find(f'src="{OUT}/{n}"') for n in ("need-bank.js", "need.js")]
     need(0 < order[0] < order[1], "題庫 need-bank.js 必須在 need.js 之前載入")
 

@@ -33,7 +33,7 @@ IN_VIEW = "a=>{const r=document.getElementById(a).getBoundingClientRect();return
 FAKE_MONEY = {"home/armory.js": ["NT$0", "NT$300", "NT$1,200"], "home/apps/pos.js": ["NT$0"]}
 SAY = "我開美甲店，想讓客人線上預約"
 OA = "https://line.me/R/oaMessage/%40nuohao/?"
-ALLOWED = {"127.0.0.1", "cloud.umami.is", "fonts.googleapis.com", "fonts.gstatic.com"}
+ALLOWED = {"127.0.0.1", "cloud.umami.is", "fonts.googleapis.com", "fonts.gstatic.com", "nuohao-need.knowhow.workers.dev"}
 fails, count = [], 0
 
 
@@ -229,6 +229,9 @@ def home(b):
     want_id = re.search(r'data-website-id="([^"]+)"', about).group(1)
     for w, h in SIZES:
         pg = b.new_page(viewport={"width": w, "height": h})
+        # 後端只認 https://nuohao.tw 的來源，本機測試用假回應代替：回空物件＝前端退回瀏覽器挑題，不花 AI 的錢
+        pg.route(S.INTAKE_API + "/**", lambda r: r.fulfill(status=200, content_type="application/json", body="{}",
+                 headers={"access-control-allow-origin": "*", "access-control-allow-headers": "content-type"}))
         log, hosts = watch(pg), set()
         pg.on("request", lambda r, hosts=hosts: hosts.add(urllib.parse.urlsplit(r.url).hostname) if r.url.startswith("http") else None)
         pg.goto(BASE + "/")
@@ -245,7 +248,7 @@ def home(b):
             org = next(x for x in ld["@graph"] if x["@type"] == "Organization")
             check(org["contactPoint"][0]["email"] == "hello@nuohao.tw" and "https://line.me/R/ti/p/@nuohao" in org["sameAs"], "JSON-LD 聯絡資料錯")
             check("price" not in json.dumps(ld).lower() and "NT$" not in json.dumps(ld), "首頁 JSON-LD 帶了價格")
-            check(pg.evaluate("window.NH_INTAKE_API===undefined"), "NH_INTAKE_API 不該有值")
+            check(pg.evaluate("window.NH_INTAKE_API") == S.INTAKE_API, "NH_INTAKE_API 和 site_config 不一致")
             box = pg.evaluate("document.getElementById('cd').getBoundingClientRect().height")
             check(abs(box - h) < 1, f"首屏高 {box} != {h}")
         text = pg.evaluate("document.body.innerText")

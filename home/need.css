@@ -109,3 +109,17 @@ html{scroll-behavior:smooth}
   .nd-body{animation:none}
   .nd-ex::after{transition:none}
 }
+/* 桌機：起始畫面撐滿這一屏，範例列與需求單一起拉高，底下不留空 */
+@media (min-width:900px){
+  .nd{display:flex;flex-direction:column}
+  .nd-in{flex:1;display:flex;flex-direction:column;width:100%}
+  .nd-main{flex:1;display:flex;flex-direction:column}
+  .nd-start{flex:1;align-items:stretch;max-height:760px}
+  .nd-exs{display:grid;grid-auto-rows:1fr}
+  .nd-exs li{display:flex}
+  .nd-ex{font-size:clamp(18px,min(1.6vw,2.9vh),26px)}
+  .nd-pre{display:flex;flex-direction:column}
+  .nd-pre-rows{flex:1;display:flex;flex-direction:column}
+  .nd-pre-rows .nd-qa{flex:1;align-content:start}
+  .nd-pre .nd-row dt,.nd-pre .nd-row dd{font-size:clamp(16px,min(1.25vw,2.2vh),20px)}
+}

@@ -71,3 +71,10 @@ git push
 ```
 
 `/about/` 會跟著消失，其他頁的連結會一起改回首頁錨點。
+
+## 2026-12-28 已接上後端
+
+- `tools/site_config.py` 的 `INTAKE_API` 指向 Worker `nuohao-need`；清空就退回瀏覽器關鍵字挑題。
+- 後端只認 `https://nuohao.tw` 的來源，本機預覽一律退回瀏覽器挑題（主控台會有 CORS 訊息，正常）。`check_home.py` 用假回應代替後端。
+- 客人打的那句話存在 Worker 的 KV（`log:` 開頭，180 天，不含 IP）。每週匯出：`py -X utf8 side-business/line-oa-kit/need-worker/tools/export_asks.py`，輸出到 `side-business/data/need-asks/`。
+- 隱私說明（`about/index.html`）「需求單」一條已照實改寫；LINE 登入連動還沒開，開的那天要再補登入會拿到的資料。
