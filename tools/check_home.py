@@ -24,7 +24,7 @@ import site_config as S  # noqa: E402
 SHOTS = ROOT / "docs" / "home-v2-shots"
 PAGES = ["/", "/about/"] \
     + [f"/services/{p.parent.name}/" for p in sorted(ROOT.glob("services/*/index.html"))] \
-    + [f"/work/{p.parent.name}/" for p in sorted(ROOT.glob("work/*/index.html"))] + ["/shop/"]
+    + [f"/work/{p.parent.name}/" for p in sorted(ROOT.glob("work/*/index.html"))] + (["/shop/"] if S.SHOP_LIVE else [])
 SIZES = [(1440, 900), (390, 844)]
 ANCHORS = ["top", "work", "services", "flow", "process", "portfolio", "works", "care", "care-plans",
            "trust", "about", "refund", "contact", "privacy", "terms"]
@@ -114,6 +114,8 @@ def pages_and_links(b):
                 continue
             n += 1
             path, frag = hit
+            if not S.SHOP_LIVE:
+                check(not path.startswith("/shop"), f"{src} 還有連到購買頁的連結 {url}")
             if path in ids:
                 check(not frag or frag in ids[path], f"{src} 的連結 {path}#{frag} 找不到段落")
             else:
@@ -133,6 +135,53 @@ def source():
         check(not money, f"{rel} 有價格 {money}")
         for bad in H.BANNED:
             check(bad not in text, f"{rel} 有「{bad}」")
+
+    # 官網不先報價：各頁的文字、meta 與結構化資料都不能有金額。只放過 /about/ 的退款條款彈窗（條款本文）
+    for path in PAGES[1:] + ["/shop/"]:
+        text = (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")
+        text = re.sub(r"<style>.*?</style>", "", text, flags=re.S)
+        if path == "/about/":
+            text, n = re.subn(r'<dialog class="terms" id="terms".*?</dialog>', "", text, flags=re.S)
+            check(n == 1, "/about/ 找不到退款條款彈窗")
+        if path == "/shop/" and S.SHOP_LIVE:
+            continue
+        for pat in (r"NT\$\s*[\d,]+", r"[\d,]+\s*元起", r"起算價", r"服務與價格", r'"(?:price|minPrice|priceRange|priceSpecification)"'):
+            hit = re.findall(pat, text)
+            check(not hit, f"{path} 還有價格字樣 {hit[:3]}")
+    for path in PAGES[2:]:
+        if path.startswith("/services/"):
+            text = (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")
+            check(text.count('href="../../#need" data-track="svc-need-cta"') == 1, f"{path} 沒有「把需求丟過來」按鈕")
+            check('"offers"' not in text, f"{path} 結構化資料還有 offers")
+
+
+def services(b):
+    """購買頁下架後的轉址，以及服務頁按鈕真的點得到、事件有送出。"""
+    if not S.SHOP_LIVE:
+        text = (ROOT / "shop" / "index.html").read_text(encoding="utf-8")
+        check('content="noindex"' in text and f'rel="canonical" href="{S.SITE}/"' in text and 'http-equiv="refresh"' in text, "/shop/ 轉址頁的標籤不完整")
+        for js in (True, False):
+            ctx = b.new_context(java_script_enabled=js)
+            pg = ctx.new_page()
+            pg.goto(BASE + "/shop/", wait_until="commit")
+            pg.wait_for_timeout(1500)
+            check(pg.url == BASE + "/", f"/shop/ 沒轉到首頁（JS {js}）：{pg.url}")
+            ctx.close()
+    for path in PAGES:
+        if not path.startswith("/services/"):
+            continue
+        for w, h in SIZES:
+            pg = b.new_page(viewport={"width": w, "height": h})
+            pg.goto(BASE + path)
+            pg.wait_for_timeout(900)
+            if path == "/services/website/" and w == SIZES[0][0]:
+                pg.screenshot(path=str(SHOTS / f"service-website-{w}.png"))
+            pg.evaluate("window.umami={track:n=>sessionStorage.setItem('ev',(sessionStorage.getItem('ev')||'')+n+';')}")
+            pg.click('[data-track="svc-need-cta"]')
+            pg.wait_for_timeout(1500)
+            check(pg.url == BASE + "/#need" and pg.evaluate(IN_VIEW, "need"), f"{w} {path} 按鈕沒到需求單：{pg.url}")
+            check(pg.evaluate("sessionStorage.getItem('ev')") == "svc-need-cta;", f"{w} {path} 沒送出 svc-need-cta")
+            pg.close()
 
 
 def home(b):
@@ -246,6 +295,14 @@ def about(b):
         check(any(x.get("url") == S.SITE + "/about/" for x in ld["@graph"]), "/about/ JSON-LD 沒有本頁網址")
         pg.screenshot(path=str(SHOTS / f"about-{w}.png"))
 
+        # 服務區與維運區也各拍一張：拿掉金額之後最容易留空洞的兩段
+        for a in ("services", "care"):
+            s = ctx.new_page()
+            s.goto(f"{BASE}/about/#{a}")
+            s.wait_for_timeout(3000)
+            s.screenshot(path=str(SHOTS / f"about-{a}-{w}.png"))
+            s.close()
+
         # 語言切換目前整個註解掉：有放出來才測
         langs = pg.locator("a[data-lang]")
         if langs.count():
@@ -300,6 +357,7 @@ def main():
         b = p.chromium.launch(channel="msedge", headless=True)
         source()
         pages_and_links(b)
+        services(b)
         home(b)
         about(b)
         b.close()

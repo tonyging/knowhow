@@ -20,3 +20,7 @@ SAME_AS = [
 # 空字串＝按鈕是「LINE 下單」（預填訂購訊息，我們再把付款連結傳給客人）；
 # 有值＝按鈕改成「前往結帳」，連到這個付款連結。填好後重跑 build_pages.py。
 SHOP_PAY_URL = ""
+
+# 線上購買頁要不要上架。False＝/shop/ 只轉回首頁，頁尾與 sitemap 都不列（2026-12-28 下架）。
+# 恢復步驟見 docs/home-v2.md「恢復購買頁」。
+SHOP_LIVE = False

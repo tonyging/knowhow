@@ -116,11 +116,6 @@ def img_dims(rel, w=None, h=None):
     return webp_size(p) or (1200, 712)
 
 
-def first_price(s):
-    m = re.search(r"NT\$\s*([\d,]+)", s["facts"][0][1])
-    return int(m.group(1).replace(",", "")) if m else None
-
-
 def first_sentence(t):
     i = t.find("。")
     return t if i < 0 else t[: i + 1]
@@ -315,7 +310,8 @@ def cta_card(where):
 
 def footer():
     sv = "".join(f'<li><a href="../../services/{s["slug"]}/">{e(s["short"])}</a></li>' for s in C.SERVICES)
-    sv += '<li><a href="../../shop/">線上購買</a></li>'
+    if S.SHOP_LIVE:
+        sv += '<li><a href="../../shop/">線上購買</a></li>'
     names = [(w["slug"], WORK_SHORT[w["slug"]]) for w in C.WORKS]
     names[-1:-1] = [(w["slug"], w["short"]) for w in MANUAL_WORKS]
     wk = "".join(f'<li><a href="../../work/{slug}/">{e(t)}</a></li>' for slug, t in names)
@@ -334,8 +330,17 @@ def footer():
 </footer>"""
 
 
+TRACK_JS = """<script>
+/* 成效追蹤：點擊帶有 data-track 的元素時送出事件；分析腳本未載入時什麼都不會發生 */
+document.addEventListener("click",function(e){
+  var el=e.target.closest&&e.target.closest("[data-track]"); if(!el) return;
+  try{ if(window.umami&&typeof window.umami.track==="function") window.umami.track(el.getAttribute("data-track")); }catch(x){}
+},true);
+</script>"""
+
+
 def page_shell(h, body):
-    return f"{h}<body>\n{GEN_NOTE}\n{topbar()}\n<main class=\"pg-wrap pg-main\" id=\"main\">\n{body}\n</main>\n{footer()}\n</body>\n</html>\n"
+    return f"{h}<body>\n{GEN_NOTE}\n{topbar()}\n<main class=\"pg-wrap pg-main\" id=\"main\">\n{body}\n</main>\n{footer()}\n{TRACK_JS}\n</body>\n</html>\n"
 
 
 def crumb_ld(second_name, second_url, here_name, here_url):
@@ -369,12 +374,13 @@ def build_service(s):
     url = url_service(slug)
     n = 1
     parts = []
-    parts.append(crumb("服務與價格", ABOUT + "#work", s["short"]))
+    parts.append(crumb("服務項目", ABOUT + "#work", s["short"]))
     parts.append(hero(n, s["en"], s["h1"]))
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in s["facts"])
     parts.append(f"""<section class="pg-card pg-answer pg-rise" aria-label="簡短回答">
     <p class="pg-lead">{e(s["answer"])}</p>
-    <dl class="pg-facts">{facts}</dl>
+    <dl class="pg-facts pg-facts2">{facts}</dl>
+    <div class="pg-btns"><a class="pg-btn pg-btn-solid" href="../../#need" data-track="svc-need-cta">把需求丟過來</a></div>
   </section>""")
 
     n += 1
@@ -426,16 +432,15 @@ def build_service(s):
     parts.append(cta_card("bottom"))
 
     others = "".join(
-        f'<a class="pg-card pg-link" href="../{o["slug"]}/" data-track="page-other-service"><span class="pg-mono">{e(o["en"])}</span><b>{e(o["short"])}</b><em>{e(o.get("card_price", o["facts"][0][1]))}</em></a>'
+        f'<a class="pg-card pg-link" href="../{o["slug"]}/" data-track="page-other-service"><span class="pg-mono">{e(o["en"])}</span><b>{e(o["short"])}</b><em>{e(o["card_note"])}</em></a>'
         for o in C.SERVICES if o["slug"] != slug)
     n += 1
     parts.append(f'<section class="pg-sec pg-reveal">\n  {label(n, "MORE SERVICES")}\n  <h2 class="pg-h2">其他服務</h2>\n  <div class="pg-links">{others}</div>\n</section>')
 
-    price = first_price(s)
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            crumb_ld("服務與價格", S.SITE + "/" + ABOUT + "#work", s["short"], url),
+            crumb_ld("服務項目", S.SITE + "/" + ABOUT + "#work", s["short"], url),
             webpage_ld(url, s["title"], s["description"]),
             {
                 "@type": "Service",
@@ -446,10 +451,6 @@ def build_service(s):
                 "provider": {"@id": S.SITE + "/#org"},
                 "areaServed": {"@type": "Country", "name": "TW"},
                 "url": url,
-                "offers": {
-                    "@type": "Offer",
-                    "priceSpecification": {"@type": "PriceSpecification", "minPrice": price, "priceCurrency": "TWD"},
-                } if price else None,
             },
             {
                 "@type": "FAQPage",
@@ -461,7 +462,6 @@ def build_service(s):
             },
         ],
     }
-    ld["@graph"][2] = {k: v for k, v in ld["@graph"][2].items() if v is not None}
     out = page_shell(head(s["title"], s["description"], url, ld), "\n".join(parts))
     write(os.path.join("services", slug, "index.html"), out)
 
@@ -597,7 +597,7 @@ def build_work(w):
     parts.append(f"""<section class="pg-sec pg-reveal">
   {label(n, "SERVICE")}
   <h2 class="pg-h2">對應服務</h2>
-  <a class="pg-card pg-link pg-link-wide" href="../../services/{sv["slug"]}/" data-track="case-to-service"><span class="pg-mono">{e(sv["en"])}</span><b>{e(w.get("service_label", sv["short"]))}</b><em>{e(w.get("service_price", sv["facts"][0][1]))}</em><span class="pg-go">看服務說明 →</span></a>
+  <a class="pg-card pg-link pg-link-wide" href="../../services/{sv["slug"]}/" data-track="case-to-service"><span class="pg-mono">{e(sv["en"])}</span><b>{e(w.get("service_label", sv["short"]))}</b><em>{e(w.get("service_note", sv["card_note"]))}</em><span class="pg-go">看服務說明 →</span></a>
 </section>""")
 
     parts.append(cta_card("bottom"))
@@ -695,17 +695,34 @@ SHOP_JS = """<script>
   /* 退換貨規則：桌機預設展開，手機預設收合（沒有 JS 時維持展開） */
   if(rd&&matchMedia("(max-width:767px)").matches) rd.removeAttribute("open");
   render("");
-  /* 成效追蹤：與首頁相同，點擊帶有 data-track 的元素時送出事件；分析腳本未載入時什麼都不會發生 */
-  document.addEventListener("click",function(e){
-    var el=e.target.closest&&e.target.closest("[data-track]"); if(!el) return;
-    try{ if(window.umami&&typeof window.umami.track==="function") window.umami.track(el.getAttribute("data-track")); }catch(x){}
-  },true);
 })();
 </script>"""
 
 NO_ICO = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
           '<path d="M9 9l6 6M15 9l-6 6" stroke="var(--muted)"/></svg>')
+
+
+def build_shop_closed():
+    """購買頁下架時的 /shop/：不留內容，直接轉回首頁。"""
+    write(os.path.join("shop", "index.html"), f"""<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>諾豪資訊</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{S.SITE}/">
+<script>location.replace("/"+location.search)</script>
+<meta http-equiv="refresh" content="0;url=/">
+<link rel="icon" href="../logo.png">
+</head>
+<body>
+{GEN_NOTE}
+<p><a href="/">回首頁</a></p>
+</body>
+</html>
+""")
 
 
 def build_shop():
@@ -715,7 +732,7 @@ def build_shop():
     price_txt = f"NT${p['price']:,}"
     pay_url = (getattr(S, "SHOP_PAY_URL", "") or "").strip()
     parts = []
-    parts.append(crumb("服務與價格", ABOUT + "#services", "線上購買"))
+    parts.append(crumb("服務項目", ABOUT + "#services", "線上購買"))
     parts.append(hero(1, sh["en"], sh["h1"], sh["badge"]))
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in sh["facts"])
     parts.append(f"""<section class="pg-card pg-answer pg-rise" aria-label="簡短回答">
@@ -842,7 +859,7 @@ def build_shop():
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            crumb_ld("服務與價格", S.SITE + "/" + ABOUT + "#services", "線上購買", url),
+            crumb_ld("服務項目", S.SITE + "/" + ABOUT + "#services", "線上購買", url),
             webpage_ld(url, sh["title"], sh["description"]),
             {
                 "@type": "Product",
@@ -893,7 +910,9 @@ def lastmod(rel):
 def build_sitemap():
     pages = [("/", "index.html"), ("/about/", "about/index.html")] + [(f"/services/{s['slug']}/", f"services/{s['slug']}/index.html") for s in C.SERVICES] \
         + [(f"/work/{w['slug']}/", f"work/{w['slug']}/index.html") for w in C.WORKS] \
-        + [(f"/work/{w['slug']}/", f"work/{w['slug']}/index.html") for w in MANUAL_WORKS] + [("/shop/", "shop/index.html")]
+        + [(f"/work/{w['slug']}/", f"work/{w['slug']}/index.html") for w in MANUAL_WORKS]
+    if S.SHOP_LIVE:
+        pages.append(("/shop/", "shop/index.html"))
     pages += [(f"/about/{lg}/", f"about/{lg}/index.html") for lg in ("th", "ja") if os.path.exists(os.path.join(ROOT, "about", lg, "index.html"))]
     rows = "".join(
         f"  <url>\n    <loc>{S.SITE}{path}</loc>\n    <lastmod>{lastmod(rel)}</lastmod>\n  </url>\n"
@@ -911,7 +930,7 @@ def main():
         build_work(w)
     for w in MANUAL_WORKS:
         build_manual_work(w)
-    build_shop()
+    build_shop() if S.SHOP_LIVE else build_shop_closed()
     build_sitemap()
 
 

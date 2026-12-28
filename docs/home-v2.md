@@ -11,7 +11,7 @@ README 裡寫「`index.html` 是手寫的中文原稿」的地方，現在指的
 | `/`（`index.html`、`home/`） | 草圖 `nuohao-site-redesign\samples\card-150\` | 改草圖，重跑 `py -X utf8 tools/build_home.py`；不要手動改產出 |
 | 首頁的 title、description、結構化資料、頁尾連結、追蹤事件 | `tools/build_home.py` | 改腳本再重跑 |
 | `/about/`（`about/index.html`） | 手寫，搬自原本的首頁 | 直接改。服務、作品、流程、維運、退款、客服資訊、隱私說明都在這裡 |
-| 服務頁、作品頁、`/shop/`、`sitemap.xml` | `tools/pages_content.py`＋`tools/build_pages.py` | 照舊；連到段落一律是 `/about/#…` |
+| 服務頁、作品頁、`/shop/`（下架中）、`sitemap.xml` | `tools/pages_content.py`＋`tools/build_pages.py` | 照舊；連到段落一律是 `/about/#…` |
 
 - 首頁的公司資料（JSON-LD）從 `about/index.html` 讀，去掉價格、作品清單與個人姓名；改了 `/about/` 的公司資料要重跑 `build_home.py`。
 - `build_home.py` 會拿掉草圖 JS 的註解（裡面有內部備註），草圖結構和預期不同時會報錯停下，不寫檔。
@@ -29,6 +29,20 @@ py -X utf8 tools/check_home.py
 ```
 
 `check_home.py` 要顯示 ALL PASS 才能上線；截圖在 `docs/home-v2-shots/`。
+
+## 官網不先報價
+
+首頁、`/about/`、服務頁、案例頁的文字與結構化資料都不寫金額，`check_home.py` 會擋。例外只有 `/about/` 的退款條款彈窗（條款本文）。
+
+## 恢復購買頁
+
+2026-12-28 起 `/shop/` 下架，只剩轉回首頁的轉址頁。購買頁的內容（`tools/pages_content.py` 的 `SHOP`）與版面（`tools/build_pages.py` 的 `build_shop`）都還在。
+
+1. `tools/site_config.py` 的 `SHOP_LIVE` 改成 `True`。
+2. `py -X utf8 tools/build_pages.py`：`/shop/`、各頁頁尾的「線上購買」、`sitemap.xml` 會一起回來。
+3. `/about/` 是手寫的，三個入口要手動補：服務區「流程診斷報告」卡、付款方式那段的「線上購買流程診斷」、頁尾「服務說明」。原文用 `git show fff0be4:about/index.html` 找 `../shop/`。
+4. `llms.txt` 要列標價的話，補回流程診斷報告的 NT$1,500。
+5. 跑 `py -X utf8 tools/check_home.py`。
 
 ## 回滾
 
