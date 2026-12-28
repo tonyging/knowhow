@@ -16,8 +16,9 @@ README 裡寫「`index.html` 是手寫的中文原稿」的地方，現在指的
 - 首頁的公司資料（JSON-LD）從 `about/index.html` 讀，去掉價格、作品清單與個人姓名；改了 `/about/` 的公司資料要重跑 `build_home.py`。
 - `build_home.py` 會拿掉草圖 JS 的註解（裡面有內部備註），草圖結構和預期不同時會報錯停下，不寫檔。
 - `/about/#privacy`、`/about/#terms` 會直接打開對應的彈窗。
+- 舊首頁的段落連結（`/#portfolio` 等）會自動轉到 `/about/#…`，名單由 `build_home.py` 依 `/about/` 的 id 產生；`#need`、`#more` 是新首頁自己的，不轉。
 - 泰文、日文版仍然隱藏，來源改成 `about/index.html`，要加回來時會產生在 `about/th/`、`about/ja/`。新首頁只有中文。
-- 後端網址 `window.NH_INTAKE_API` 沒有設定，需求單用 LINE 對話框連結送出。
+- 後端網址 `window.NH_INTAKE_API` 沒有設定，需求單用 LINE 對話框連結送出。之後接上後端時，隱私說明的「本站不另外儲存」要跟著改。
 
 ## 驗證
 

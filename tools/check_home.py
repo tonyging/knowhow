@@ -28,6 +28,9 @@ PAGES = ["/", "/about/"] \
 SIZES = [(1440, 900), (390, 844)]
 ANCHORS = ["top", "work", "services", "flow", "process", "portfolio", "works", "care", "care-plans",
            "trust", "about", "refund", "contact", "privacy", "terms"]
+IN_VIEW = "a=>{const r=document.getElementById(a).getBoundingClientRect();return r.height>0&&r.top<innerHeight&&r.bottom>0}"
+# 試用版裡的假資料金額：檔案 → 寫死的字串（其他金額是程式跑出來的）
+FAKE_MONEY = {"home/armory.js": ["NT$0", "NT$300", "NT$1,200"], "home/apps/pos.js": ["NT$0"]}
 fails, count = [], 0
 
 
@@ -44,7 +47,12 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+class Server(http.server.ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        pass  # 轉址時瀏覽器會中斷還沒下載完的檔案，屬正常
+
+
+srv = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f"http://127.0.0.1:{srv.server_address[1]}"
 
@@ -115,6 +123,18 @@ def pages_and_links(b):
     print(f"頁面 {len(PAGES)} 個 × {len(SIZES)} 種寬度；站內連結 {n} 條")
 
 
+def source():
+    """產出的原始碼裡不能有報價與內部字樣。"""
+    for p in [ROOT / "index.html", *sorted((ROOT / "home").rglob("*"))]:
+        if p.suffix not in (".html", ".js", ".css"):
+            continue
+        rel, text = p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8")
+        money = [m for m in re.findall(r"NT\$\s*[\d,]+", text) if m not in FAKE_MONEY.get(rel, [])]
+        check(not money, f"{rel} 有價格 {money}")
+        for bad in H.BANNED:
+            check(bad not in text, f"{rel} 有「{bad}」")
+
+
 def home(b):
     about = (ROOT / "about" / "index.html").read_text(encoding="utf-8")
     want_id = re.search(r'data-website-id="([^"]+)"', about).group(1)
@@ -171,9 +191,9 @@ def home(b):
         # 追蹤事件：換掉 umami 之後逐一點，不離開本頁
         pg.evaluate("""()=>{window.__ev=[];window.umami={track:n=>__ev.push(n)};
           document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});
-          for(const s of ['.cd-more','.cd-cta a','.nd-main .nd-send','.ft nav a'])document.querySelectorAll(s).forEach(a=>a.click())}""")
+          for(const s of ['.cd-more','.cd-cta a','.nd-opt[data-id=pos]','.nd-main .nd-send','.ft nav a'])document.querySelectorAll(s).forEach(a=>a.click())}""")
         ev = pg.evaluate("__ev")
-        for e in ["hero-more", "hero-need-cta", "need-send-line", *H.FOOT.values(), "footer-privacy"]:
+        for e in ["hero-more", "hero-need-cta", "need-kind-pos", "need-send-line", *H.FOOT.values(), "footer-privacy"]:
             check(ev.count(e) == 1, f"{w} 事件 {e} 送了 {ev.count(e)} 次")
         check(not log["err"], f"{w} 首頁操作時主控台錯誤 {log['err'][:3]}")
         check(overflow(pg) <= 0, f"{w} 首頁操作後橫向溢出")
@@ -181,11 +201,35 @@ def home(b):
         pg.goto(BASE + "/")
         pg.wait_for_timeout(1500)
         pg.screenshot(path=str(SHOTS / f"home-{w}.png"), full_page=True)
-        # 首頁 → 隱私說明：到 /about/ 直接打開彈窗
-        pg.click('a[data-track="footer-privacy"]')
-        pg.wait_for_timeout(1200)
-        check(pg.locator("#privacy").is_visible(), f"{w} 首頁的隱私說明沒打開彈窗")
         pg.close()
+
+        # 頁尾入口：真的用滑鼠點（被別的東西蓋住就會失敗），而且要導到對的段落
+        for anchor in [*H.FOOT, "privacy"]:
+            pg = b.new_page(viewport={"width": w, "height": h})
+            pg.goto(BASE + "/")
+            pg.wait_for_timeout(800)
+            pg.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+            pg.wait_for_timeout(500)
+            try:
+                pg.click(f'.ft a[href="/about/#{anchor}"]', timeout=4000)
+                pg.wait_for_url(f"{BASE}/about/#{anchor}", timeout=4000)
+                pg.wait_for_timeout(1600)
+                ok = pg.evaluate(IN_VIEW, anchor)
+            except Exception as e:  # noqa: BLE001
+                ok = False
+                print("   ", str(e).splitlines()[0])
+            check(ok, f"{w} 頁尾 #{anchor} 點了沒到正確位置")
+            pg.close()
+
+        # 舊首頁的段落連結轉到 /about/，首頁自己的錨點留在首頁
+        for frm, to in [(f"/#{a}", f"/about/#{a}") for a in ANCHORS[1:]] \
+                + [("/?utm_source=tasker#portfolio", "/about/?utm_source=tasker#portfolio")] \
+                + [(x, x) for x in ("/#need", "/#more", "/#top", "/")]:
+            pg = b.new_page(viewport={"width": w, "height": h})
+            pg.goto(BASE + frm)
+            pg.wait_for_timeout(500)
+            check(pg.url == BASE + to, f"{w} {frm} 到了 {pg.url}")
+            pg.close()
 
 
 def about(b):
@@ -238,7 +282,7 @@ def about(b):
             pg.goto("about:blank")
             pg.goto(f"{BASE}/about/#{a}")
             pg.wait_for_timeout(1600)  # 手機版是平滑捲動
-            ok = pg.evaluate("a=>{const r=document.getElementById(a).getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}", a)
+            ok = pg.evaluate(IN_VIEW, a)
             check(ok, f"{w} /about/#{a} 沒捲到該段落")
         check(not log["err"], f"{w} /about/ 操作時主控台錯誤 {log['err'][:3]}")
 
@@ -254,6 +298,7 @@ def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(channel="msedge", headless=True)
+        source()
         pages_and_links(b)
         home(b)
         about(b)
