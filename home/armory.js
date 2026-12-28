@@ -24,10 +24,10 @@
     { id: 'erp', zone: 'real', name: '進銷存', short: '進銷存', url: 'erp.demo ／ 今日', tag: '去識別化示範', dim: true, what: '訂單、出貨、庫存連在一起', extra: '老闆沒開口的月報，一起附上', tbc: true, day: '2 天出示範版' },
     { id: 'legacy', zone: 'real', name: '舊系統升級', short: '舊系統升級', url: 'legacy.demo ／ 訂單', tag: '示範', dim: true },
     { id: 'pos', zone: 'real', name: '預約・排班・業績', tile: '預約排班業績', short: '預約排班', url: 'pos.demo ／ 今天', tag: '我們做的系統', dim: true, what: '店家每天開著用的後台', extra: '儲值本金和贈送分開記，退費好算', day: '1 天出可點的預覽' },
-    { id: 'book', zone: 'tpl', name: '預約＋店家後台', tile: '預約＋後台', short: '預約', url: 'booking.demo', price: 'NT$45,000 起', what: '客人自己選時段，店家後台收單', day: '3～5 個工作天起', tbc: true },
-    { id: 'shop', zone: 'tpl', name: '購物網站', short: '購物', url: 'store.demo ／ 購物車', price: 'NT$25,000 起', what: '商品、購物車、結帳、後台', day: '3～5 個工作天起', tbc: true },
-    { id: 'web', zone: 'tpl', name: '品牌官網', short: '官網', url: 'brand.demo', price: 'NT$6,000 起', what: '做到 AI 搜尋讀得懂', day: '2 天' },
-    { id: 'line', zone: 'tpl', name: 'LINE 官方帳號', short: 'LINE', url: 'line.demo ／ 圖文選單', price: 'NT$10,000 起', what: '圖文選單、歡迎訊息、關鍵字回覆', day: '2～3 天' },
+    { id: 'book', zone: 'tpl', name: '預約＋店家後台', tile: '預約＋後台', short: '預約', url: 'booking.demo', what: '客人自己選時段，店家後台收單', day: '3～5 個工作天起', tbc: true },
+    { id: 'shop', zone: 'tpl', name: '購物網站', short: '購物', url: 'store.demo ／ 購物車', what: '商品、購物車、結帳、後台', day: '3～5 個工作天起', tbc: true },
+    { id: 'web', zone: 'tpl', name: '品牌官網', short: '官網', url: 'brand.demo', what: '做到 AI 搜尋讀得懂', day: '2 天' },
+    { id: 'line', zone: 'tpl', name: 'LINE 官方帳號', short: 'LINE', url: 'line.demo ／ 圖文選單', what: '圖文選單、歡迎訊息、關鍵字回覆', day: '2～3 天' },
   ];
   const APPS = {
     pos(body, idx) {

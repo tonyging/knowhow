@@ -32,7 +32,7 @@
         ${NAV.map(([k, t]) => `<button type="button" data-v="${k}"><span>${t}</span><b data-nav="${k}" hidden></b></button>`).join('')}
       </nav>
       <div class="xe-main">
-        <header class="xe-head"><h3></h3><time>12/26（六）</time></header>
+        <header class="xe-head"><h3></h3><time>${(()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+'（'+'日一二三四五六'[d.getDay()]+'）'})()}</time></header>
         <section class="xe-page xe-today" data-page="today">
           <div class="xe-kpis">
             <button type="button" class="xe-kpi" data-v="orders"><span>待出貨</span><p><b data-k="wait">0</b><small>張</small></p></button>

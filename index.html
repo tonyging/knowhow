@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 舊首頁的段落連結轉到 /about/，保留網址上的來源標記 */
+if(/^#(terms|privacy|work|services|flow|process|portfolio|works|care|care-plans|trust|about|refund|contact)$/.test(location.hash))location.replace("/about/"+location.search+location.hash)</script>
 <title>諾豪資訊｜你沒講的，才是我們的工作</title>
 <meta name="description" content="諾豪資訊做企業內部系統、官網與 LINE 整合，進銷存、預約、店務 POS 都能線上試用，也可以直接把需求送過來。">
 <meta name="color-scheme" content="light">

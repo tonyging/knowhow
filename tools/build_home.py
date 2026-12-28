@@ -38,7 +38,7 @@ FOOT = {
 }
 
 # 不能出現在公開檔案裡的字（草圖註解裡的內部備註）
-BANNED = ["示範模式", "阿金", "一人公司", "side-business", "來源：", "NH_INTAKE_API="]
+BANNED = ["示範模式", "阿金", "879gqgah", "一人公司", "side-business", "來源：", "NH_INTAKE_API="]
 
 TRACK_JS = """<script>
 /* 成效追蹤：點擊帶有 data-track 的元素時送出事件。分析腳本未載入時什麼都不會發生。 */
@@ -81,6 +81,16 @@ def jsonld():
         "inLanguage": "zh-Hant-TW", "isPartOf": {"@id": S.SITE + "/#website"}, "about": {"@id": S.SITE + "/#org"},
     }
     return json.dumps({"@context": "https://schema.org", "@graph": [org, site, page]}, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
+def legacy_redirect(page):
+    """舊首頁的段落錨點（/#portfolio…）轉到 /about/。名單取自 /about/ 實際的 id，扣掉新首頁自己有的。"""
+    about = (ROOT / "about" / "index.html").read_text(encoding="utf-8")
+    mine = set(re.findall(r'\sid="([^"]+)"', page)) | {"top"}
+    ids = [i for i in re.findall(r'\sid="([a-z-]+)"', about) if i not in mine and i != "menu" and not i.endswith("-t")]
+    need({"portfolio", "services", "flow", "refund", "contact", "privacy"} <= set(ids), "/about/ 少了舊首頁的段落")
+    return ('<script>/* 舊首頁的段落連結轉到 /about/，保留網址上的來源標記 */\n'
+            f'if(/^#({"|".join(ids)})$/.test(location.hash))location.replace("/about/"+location.search+location.hash)</script>\n')
 
 
 def head_extra():
@@ -143,7 +153,7 @@ def main():
     need(len(files) >= 10, f"只找到 {len(files)} 個引用檔案")
 
     # 2) head
-    page = sub1(r"<title>.*?</title>", lambda _: head_extra(), page, "<title>")
+    page = sub1(r"<title>.*?</title>", lambda _: legacy_redirect(page) + head_extra(), page, "<title>")
 
     # 3) 頁尾小入口與首屏「作品與細節」
     for anchor, event in FOOT.items():
