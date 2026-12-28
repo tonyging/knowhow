@@ -17,6 +17,21 @@ html{scroll-behavior:smooth}
 .nd-write{display:block;width:100%;min-width:0;min-height:54px;padding:0 16px;border:1px solid var(--line-s);border-radius:0;background:var(--card);color:var(--ink);font:400 17px/1.4 var(--sans)}
 .nd-write::placeholder{color:var(--muted)}
 
+/* 起始畫面：左邊點一句範例就開始，右邊是這句話會長成的需求單 */
+.nd-start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:clamp(24px,3.6vw,56px);margin-top:clamp(28px,5vh,52px)}
+.nd-exs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.nd-exs li+li{border-top:1px solid var(--line-s)}
+.nd-ex{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:14px 4px 14px 0;border:0;border-radius:0;background:transparent;color:var(--ink);font:700 clamp(18px,1.5vw,21px)/1.5 var(--sans);text-align:left;cursor:pointer;transition:color .2s}
+.nd-ex::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);opacity:.3;transition:transform .3s var(--ease),opacity .2s}
+.nd-ex:focus-visible{color:var(--green)}
+@media (hover:hover){
+  .nd-ex:hover,.nd-ex.nd-on{color:var(--green)}
+  .nd-ex:hover::after,.nd-ex.nd-on::after{opacity:1;transform:translateX(6px) rotate(45deg)}
+}
+.nd-pre .nd-qa dd{min-height:34px}
+.nd ::selection{background:var(--green);color:var(--on-green)}
+.nd-say,.nd-write{caret-color:var(--green)}
+
 .nd-out{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:clamp(24px,3.6vw,56px);margin-top:clamp(28px,5vh,52px)}
 /* 左：三個問題，一次打開一題 */
 .nd-asks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
@@ -43,7 +58,7 @@ html{scroll-behavior:smooth}
 .nd-form{min-width:0;scroll-margin-top:12px}
 .nd-sheet{border:2px solid var(--ink);background:var(--card)}
 .nd-title{margin:0;padding:12px 16px;border-bottom:2px solid var(--ink);font-size:20px;line-height:1.4;font-weight:900;letter-spacing:.5em;text-align:center}
-.nd-rows{margin:0}
+.nd-rows,.nd-pre-rows{margin:0}
 .nd-row{display:grid;grid-template-columns:76px minmax(0,1fr)}
 .nd-row+.nd-row{border-top:1px solid var(--line-s)}
 .nd-row dt{padding:12px 14px;border-right:1px solid var(--line-s);font-size:16px;line-height:1.6;color:var(--muted)}
@@ -78,7 +93,8 @@ html{scroll-behavior:smooth}
   .nd-h2{font-size:clamp(26px,7.4vw,36px)}
   .nd-box{flex-direction:column}
   .nd-say{flex:none;min-height:112px;padding:14px 14px;font-size:18px}
-  .nd-out{grid-template-columns:minmax(0,1fr)}
+  .nd-out,.nd-start{grid-template-columns:minmax(0,1fr)}
+  .nd-ex{min-height:58px;padding:12px 2px 12px 0}
   .nd-q{font-size:18px}
   .nd-open .nd-q{font-size:21px}
   .nd-body{padding-left:0}
@@ -91,4 +107,5 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .nd-body{animation:none}
+  .nd-ex::after{transition:none}
 }

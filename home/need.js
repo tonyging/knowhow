@@ -8,7 +8,7 @@
   const KINDS = new Map(BANK.kinds.map((k) => [k.id, k]));
   const QS = new Map(BANK.questions.map((q) => [q.id, q]));
   const $ = (s) => sec.querySelector(s);
-  const say = $('.nd-say'), go = $('.nd-go'), out = $('.nd-out'), list = $('.nd-asks'), rows = $('.nd-rows'), send = $('.nd-main .nd-send'), resend = $('.nd-resend');
+  const say = $('.nd-say'), go = $('.nd-go'), out = $('.nd-out'), list = $('.nd-asks'), rows = $('.nd-out .nd-rows'), send = $('.nd-main .nd-send'), resend = $('.nd-resend');
   const fails = sec.querySelectorAll('.nd-fail');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const answers = {};
@@ -126,7 +126,7 @@
   const use = (kind, ids) => {
     st.kind = kind; st.ids = ids; st.picking = false;
     st.open = ids.findIndex((id) => !ans(id));
-    out.hidden = false;
+    out.hidden = false; startBox.hidden = true; pre.replaceChildren();
     drawAsks(); sync();
     $('.nd-try').hidden = !KINDS.get(kind).demo;
   };
@@ -152,6 +152,21 @@
   };
   const apiBase = () => (window.NH_INTAKE_API || '').replace(/\/+$/, '');
   const grow = () => { say.style.height = 'auto'; say.style.height = `${say.scrollHeight + 2}px`; };
+  const startBox = $('.nd-start'), pre = $('.nd-pre-rows'), exs = [...sec.querySelectorAll('.nd-ex')];
+  const preview = (text, mine) => {
+    const kind = guess(text);
+    const ours = row('我們看完會先確認的', KINDS.get(kind).confirm);
+    ours.classList.add('nd-qa', 'nd-ours');
+    pre.replaceChildren(row('想做', text, !mine), ...firstOf(kind).map((id) => { const r = row(QS.get(id).q, '', true); r.classList.add('nd-qa'); return r; }), ours);
+    exs.forEach((b) => b.classList.toggle('nd-on', !mine && b.textContent === text));
+  };
+  const typed = () => { const t = say.value.trim(); if (t) preview(t, true); else preview(exs[0].textContent, false); };
+  exs.forEach((b) => {
+    const peek = () => { if (!say.value.trim()) preview(b.textContent, false); };
+    b.addEventListener('mouseenter', peek); b.addEventListener('focus', peek);
+    b.addEventListener('click', () => { say.value = b.textContent; grow(); go.click(); });
+  });
+  typed();
   const start = async () => {
     const text = say.value.trim();
     if (asking) return;
@@ -177,7 +192,7 @@
   say.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); go.click(); }
   });
-  say.addEventListener('input', () => { grow(); if (st.ids.length) sync(); });
+  say.addEventListener('input', () => { grow(); if (st.ids.length) sync(); else typed(); });
   addEventListener('resize', grow);
   const idle = () => { busy = false; [send, resend].forEach((n) => n.removeAttribute('aria-busy')); };
   const submit = async (e) => {
@@ -253,7 +268,7 @@
     resend.hidden = !(sent === 'error' || (sent === 'cancel' && ok));
     again.textContent = retry && ok ? '改內容' : '再填一張';
     again.addEventListener('click', () => {
-      if (!(retry && ok)) { Object.keys(answers).forEach((k) => delete answers[k]); say.value = st.text = ''; st.ids = []; out.hidden = true; }
+      if (!(retry && ok)) { Object.keys(answers).forEach((k) => delete answers[k]); say.value = st.text = ''; st.ids = []; out.hidden = true; startBox.hidden = false; typed(); }
       done.hidden = true; $('.nd-main').hidden = false;
       history.replaceState(null, '', location.pathname);
       grow();

@@ -52,3 +52,15 @@
   .cd-tags button:hover{border-color:var(--line-s)}
   .cd-tags button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--line-s)}
 }
+/* 拿掉三組對照後：桌機左欄主標放大成四行，佔滿左欄；手機維持兩行 */
+.cd-h1.v150 i{font-style:normal}
+@media (min-width:900px){
+  .cd-me{grid-template-rows:auto minmax(0,1fr) auto auto}
+  .cd-h1.v150{align-self:center;margin:0;font-size:clamp(30px,min(4.3vw,7.2vh),66px);line-height:1.22}
+  .cd-h1.v150 i{display:block}
+  .cd-cta{align-self:auto;margin-top:clamp(6px,1.6vh,18px)}
+}
+/* 手機：需求層就在試用版正下方，按鈕列不再固定在底部，改排在試用版後面 */
+@media (max-width:899px){
+  .cd .cd-cta{position:static;order:9;justify-content:flex-start;padding:0;border-top:0;background:none;visibility:visible!important}
+}
