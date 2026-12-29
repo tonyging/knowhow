@@ -276,6 +276,7 @@
     $('.nd-main').hidden = true; done.hidden = false;
     $('.nd-done-h').replaceChildren(...STATES[sent].map((t) => el('span', '', t)));
     $('.nd-friend').hidden = sent !== 'nofriend';
+    $('.nd-phone').hidden = sent !== '1';
     if (sent === 'error') {
       resend.dataset.plain = '1';
       resend.textContent = '改用 LINE 對話框送出';
