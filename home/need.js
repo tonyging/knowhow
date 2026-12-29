@@ -3,6 +3,8 @@
   const OA = 'https://line.me/R/oaMessage/%40nuohao/?';
   const KEY = 'nh-need';
   const OFF503 = 'nh-need-503';
+  // Threads／IG／FB 等 App 內建瀏覽器開不了 LINE 登入（會停在帳號密碼頁），直接走 LINE 對話框連結
+  const IN_APP = /Barcelona|Instagram|FBAN|FBAV|FB_IAB|Threads/i.test(navigator.userAgent);
   const sec = document.getElementById('need');
   if (!sec || !BANK) return;
   const KINDS = new Map(BANK.kinds.map((k) => [k.id, k]));
@@ -200,7 +202,7 @@
     trackDone();
     try { sessionStorage.setItem(KEY, JSON.stringify({ ...d, ids: st.ids })); } catch (_) {  }
     const api = apiBase();
-    if (!api || offline) return;
+    if (!api || offline || IN_APP) return;
     e.preventDefault();
     if (busy) return;
     busy = true; link.setAttribute('aria-busy', 'true');
