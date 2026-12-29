@@ -3,8 +3,8 @@
   const OA = 'https://line.me/R/oaMessage/%40nuohao/?';
   const KEY = 'nh-need';
   const OFF503 = 'nh-need-503';
-  // Threads／IG／FB 等 App 內建瀏覽器開不了 LINE 登入（會停在帳號密碼頁），直接走 LINE 對話框連結
-  const IN_APP = /Barcelona|Instagram|FBAN|FBAV|FB_IAB|Threads/i.test(navigator.userAgent);
+  // 手機與 App 內建瀏覽器不走 LINE 登入（叫不出 LINE 時會停在帳號密碼頁），直接走 LINE 對話框連結；登入只留給電腦
+  const IN_APP = /Android|iPhone|iPad|iPod|Barcelona|Instagram|FBAN|FBAV|FB_IAB|Threads/i.test(navigator.userAgent);
   const sec = document.getElementById('need');
   if (!sec || !BANK) return;
   const KINDS = new Map(BANK.kinds.map((k) => [k.id, k]));

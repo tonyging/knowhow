@@ -2,6 +2,21 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<script>
+/* Threads／IG／FB 內建瀏覽器叫不出 LINE：進站就改用手機的瀏覽器開（每次進站只試一次） */
+(function(){try{
+  var ua=navigator.userAgent;
+  if(!/Barcelona|Instagram|FBAN|FBAV|FB_IAB|Threads/i.test(ua))return;
+  if(sessionStorage.getItem('nh-ext'))return;
+  sessionStorage.setItem('nh-ext','1');
+  var rest=location.host+location.pathname+location.search;
+  if(/Android/i.test(ua)){
+    location.href='intent://'+rest+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
+  }else if(/iPhone|iPad|iPod/i.test(ua)){
+    location.href='x-safari-https://'+rest;
+  }
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 舊首頁的段落連結轉到 /about/，保留網址上的來源標記 */
 if(/^#(terms|privacy|work|services|flow|process|portfolio|works|care|care-plans|trust|about|refund|contact)$/.test(location.hash))location.replace("/about/"+location.search+location.hash)</script>
@@ -200,7 +215,7 @@ if(/^#(terms|privacy|work|services|flow|process|portfolio|works|care|care-plans|
 <script src="home/armory.js"></script>
 <script src="home/need-bank.js"></script>
 <script>window.NH_INTAKE_API="https://nuohao-need.knowhow.workers.dev"</script>
-<script src="home/need.js"></script>
+<script src="home/need.js?v=1229"></script>
 <script>
 /* 成效追蹤：點擊帶有 data-track 的元素時送出事件。分析腳本未載入時什麼都不會發生。 */
 document.addEventListener("click",function(e){
