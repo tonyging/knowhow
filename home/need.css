@@ -123,3 +123,5 @@ html{scroll-behavior:smooth}
   .nd-pre-rows .nd-qa{flex:1;align-content:start}
   .nd-pre .nd-row dt,.nd-pre .nd-row dd{font-size:clamp(16px,min(1.25vw,2.2vh),20px)}
 }
+
+.nd-next{margin:8px 0 0;font-size:16px;font-weight:700;text-align:center}

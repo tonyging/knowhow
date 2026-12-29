@@ -137,7 +137,7 @@ if(/^#(terms|privacy|work|services|flow|process|portfolio|works|care|care-plans|
 <link rel="stylesheet" href="home/apps/erp.css">
 <link rel="stylesheet" href="home/apps/pos.css">
 <link rel="stylesheet" href="home/apps/hub.css">
-<link rel="stylesheet" href="home/need.css">
+<link rel="stylesheet" href="home/need.css?v=1229b">
 <style>.ft{position:relative}</style>
 </head>
 <body>
@@ -183,6 +183,7 @@ if(/^#(terms|privacy|work|services|flow|process|portfolio|works|care|care-plans|
           <div class="nd-sheet"><h3 class="nd-title">需求單</h3><dl class="nd-rows" aria-live="polite"></dl></div>
           <div class="nd-acts">
             <a class="nd-send" data-track="need-send-line" href="https://line.me/R/ti/p/%40nuohao" target="_blank" rel="noopener">用 LINE 送出需求單</a>
+            <p class="nd-next" hidden>到 LINE 後按傳送就完成</p>
             <p class="nd-fail" role="alert" hidden>連線失敗，改用 LINE 對話框送出</p>
             <button class="nd-try" type="button" data-track="need-see-demo">看這套試用版</button>
           </div>
@@ -215,7 +216,7 @@ if(/^#(terms|privacy|work|services|flow|process|portfolio|works|care|care-plans|
 <script src="home/armory.js"></script>
 <script src="home/need-bank.js"></script>
 <script>window.NH_INTAKE_API="https://nuohao-need.knowhow.workers.dev"</script>
-<script src="home/need.js?v=1229"></script>
+<script src="home/need.js?v=1229b"></script>
 <script>
 /* 成效追蹤：點擊帶有 data-track 的元素時送出事件。分析腳本未載入時什麼都不會發生。 */
 document.addEventListener("click",function(e){

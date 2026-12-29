@@ -12,6 +12,8 @@
   const $ = (s) => sec.querySelector(s);
   const say = $('.nd-say'), go = $('.nd-go'), out = $('.nd-out'), list = $('.nd-asks'), rows = $('.nd-out .nd-rows'), send = $('.nd-main .nd-send'), resend = $('.nd-resend');
   const fails = sec.querySelectorAll('.nd-fail');
+  const mobileUi = () => { if (!IN_APP) return; send.textContent = '開 LINE 傳送需求單'; const n = $('.nd-next'); if (n) n.hidden = false; };
+  mobileUi();
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const answers = {};
   const st = { text: '', kind: 'other', ids: [], open: -1, picking: false };
@@ -202,7 +204,19 @@
     trackDone();
     try { sessionStorage.setItem(KEY, JSON.stringify({ ...d, ids: st.ids })); } catch (_) {  }
     const api = apiBase();
-    if (!api || offline || IN_APP) return;
+    if (IN_APP) {
+      // 手機：連結照常開 LINE 對話框；官網這頁換成「到 LINE 按傳送」的完成狀態，留一顆重新開啟
+      setTimeout(() => {
+        $('.nd-sum').replaceChildren(row('想做', d.note), row('歸類', d.kind), ...qaRows(d, () => true));
+        $('.nd-main').hidden = true; $('.nd-done').hidden = false;
+        $('.nd-done-h').replaceChildren(el('span', '', '到 LINE 按傳送，'), el('span', '', '我們就收到了'));
+        $('.nd-friend').hidden = true;
+        resend.dataset.plain = '1'; resend.href = OA + encodeURIComponent(buildText(d));
+        resend.textContent = '重新開啟 LINE'; resend.hidden = false;
+      }, 600);
+      return;
+    }
+    if (!api || offline) return;
     e.preventDefault();
     if (busy) return;
     busy = true; link.setAttribute('aria-busy', 'true');
