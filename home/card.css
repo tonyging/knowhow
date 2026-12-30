@@ -47,7 +47,8 @@
   .cd-cap{font-size:14px}
   .cd-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line-s);gap:14px;flex-wrap:nowrap;justify-content:space-between}
   .cd-cta .ar-line{min-height:48px;padding:0 22px;font-size:16px;flex:none}
-  .cd-mail{font-size:14px}
+  /* 點擊高度補到 44，負邊距抵掉，畫面位置不動 */
+  .cd-mail{font-size:14px;padding:15px 0;margin:-15px 0}
 }
 
 @media (min-width:900px){.cd-h1{font-size:clamp(40px,min(6.4vw,12.5vh),104px)}}

@@ -2,6 +2,11 @@
 .cd-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cd-more{font:500 14px/1 var(--sans);color:var(--muted);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line-s);white-space:nowrap}
 .cd-more:hover,.cd-more:focus-visible{color:var(--ink);border-color:var(--ink);outline:0}
+/* 手機：點擊高度補到 44，負邊距抵掉，字與底線位置不動 */
+@media (max-width:899px){
+  .cd-top .ar-brand{padding:6px 0;margin:-6px 0}
+  .cd-more{padding-top:19px;margin-top:-9px}
+}
 .ft{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:22px clamp(20px,4.4vw,64px) 28px;border-top:1px solid var(--line-s);background:var(--bg);font-family:var(--sans)}
 .ft>span{font-size:14px;color:var(--muted);letter-spacing:.08em}
 .ft nav{display:flex;gap:28px;flex-wrap:wrap}

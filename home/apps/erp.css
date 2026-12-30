@@ -118,23 +118,25 @@
 /* 窄版：側欄變上方分頁，只留三個數字、待出貨、庫存 */
 @container xe (max-width:560px){
   .xe-erp .xe-root{grid-template-columns:minmax(0,1fr)}
-  .xe-erp .xe-root>.xe-nav{grid-area:1/1;align-self:start;flex-direction:row;gap:0;height:34px;padding:0 8px;border-right:0;border-bottom:1px solid var(--bd)}
+  .xe-erp .xe-root>.xe-nav{grid-area:1/1;align-self:start;flex-direction:row;gap:0;height:45px;padding:0 8px;border-right:0;border-bottom:1px solid var(--bd)}
   .xe-erp .xe-brand{display:none}
-  .xe-erp .xe-nav button{height:33px;justify-content:flex-start;border-radius:0;padding:0 12px;border-bottom:2px solid transparent}
+  .xe-erp .xe-nav button{height:44px;justify-content:flex-start;border-radius:0;padding:0 12px;border-bottom:2px solid transparent}
   .xe-erp .xe-nav button:hover{background:none}
   .xe-erp .xe-nav button[aria-current="true"]{background:none;color:var(--fg);border-bottom-color:var(--primary)}
-  .xe-erp .xe-main{grid-area:1/1;margin-top:34px;padding:7px 8px 8px;gap:6px;grid-template-rows:minmax(0,1fr)}
+  .xe-erp .xe-main{grid-area:1/1;margin-top:45px;padding:5px 8px 6px;gap:6px;grid-template-rows:minmax(0,1fr)}
   .xe-erp .xe-head{display:none}
+  .xe-erp .xe-card h4{padding:4px 10px}
   .xe-erp .xe-page{gap:6px}
   .xe-erp .xe-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .xe-erp .xe-money{display:none}
-  .xe-erp .xe-kpi{flex-direction:row;justify-content:space-between;align-items:center;padding:4px 8px}
+  .xe-erp .xe-kpi{flex-direction:row;justify-content:space-between;align-items:center;padding:2px 8px}
   .xe-erp .xe-kpi b{font-size:18px}
   .xe-erp .xe-kpi small{display:none}
   .xe-erp .xe-cols{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:6px}
-  .xe-erp .xe-order{gap:6px;padding:0 6px 0 8px;height:44px}
+  .xe-erp .xe-order{gap:4px;padding:0 4px 0 8px;height:44px}
   .xe-erp .xe-who .xe-pill:not(.danger){display:none}
-  .xe-erp button.xe-btn{min-width:40px;padding:0 7px}
+  /* 看得到的鈕維持 40×28，外圍透明邊框也能點，合計 44×44 */
+  .xe-erp button.xe-btn{height:44px;min-width:44px;padding:0 7px;border:8px solid transparent;border-width:8px 2px;border-radius:8px/14px;background-clip:padding-box}
   .xe-erp .xe-bar{padding:3px 8px 0;height:44px}
   .xe-erp .xe-or{grid-template-columns:minmax(0,1fr) 46px 60px 42px;gap:6px;padding:0 8px}
   .xe-erp .xe-or .xe-no{display:none}
