@@ -149,18 +149,43 @@ def source():
         for bad in ("TapPay", "信用卡", "刷卡", "Apple Pay"):
             check(bad.lower() not in text.lower(), f"{name} 還有「{bad}」")
 
-    # 官網不先報價：各頁的文字、meta 與結構化資料都不能有金額。只放過 /about/ 的退款條款彈窗（條款本文）
+    # 官網不先報價：各頁的文字、meta 與結構化資料都不能有客製專案的金額。放過三種（2027-01-01 定案）：
+    # 1. /about/ 的退款條款彈窗（條款本文）
+    # 2. 月費三檔與加購點數：固定價，只在 /about/ 與 llms.txt 寫
+    # 3. 60 天維護方案的門檻 NT$30,000：是加值說明，不是報價
+    monthly = ("NT$3,000", "NT$6,000", "NT$12,000", "NT$700")
+    gift = "專案金額 NT$30,000 以上，上線後送 60 天維護方案"
     for path in PAGES[1:] + ["/shop/"]:
         text = (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")
         text = re.sub(r"<style>.*?</style>", "", text, flags=re.S)
+        allowed = {"NT$30,000"}
         if path == "/about/":
             text, n = re.subn(r'<dialog class="terms" id="terms".*?</dialog>', "", text, flags=re.S)
             check(n == 1, "/about/ 找不到退款條款彈窗")
+            for m in monthly:
+                check(m in text, f"/about/ 少了月費或加購點數的價格 {m}")
+            text, n = re.subn(r'"priceSpecification": \{"@type": "UnitPriceSpecification", "price": \d+, "priceCurrency": "TWD", "unitText": "MON"\},', "", text)
+            check(n == 3, f"/about/ 月費三檔的結構化資料價格應該是 3 筆，現在 {n} 筆")
+            allowed |= set(monthly)
         if path == "/shop/" and S.SHOP_LIVE:
             continue
-        for pat in (r"NT\$\s*[\d,]+", r"[\d,]+\s*元起", r"起算價", r"服務與價格", r'"(?:price|minPrice|priceRange|priceSpecification)"'):
+        if path == "/about/" or path.startswith("/services/"):
+            check("NT$30,000" in text and "60 天維護" in text, f"{path} 沒寫 60 天維護方案的門檻")
+        hit = [m for m in re.findall(r"NT\$[\d,]+", re.sub(r"NT\$\s+", "NT$", text)) if m not in allowed]
+        check(not hit, f"{path} 還有價格字樣 {hit[:3]}")
+        for pat in (r"[\d,]+\s*元起", r"起算價", r"服務與價格", r'"(?:price|minPrice|priceRange|priceSpecification)"'):
             hit = re.findall(pat, text)
             check(not hit, f"{path} 還有價格字樣 {hit[:3]}")
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    for m in monthly:
+        check(m in llms, f"llms.txt 少了月費或加購點數的價格 {m}")
+    check(gift in llms, "llms.txt 沒寫 60 天維護方案的門檻")
+    hit = [m for m in re.findall(r"NT\$[\d,]+", llms) if m not in set(monthly) | {"NT$30,000"}]
+    check(not hit, f"llms.txt 還有價格字樣 {hit[:3]}")
+    for word in ("保固", "一人公司", "您們"):
+        for name in ["llms.txt"] + PAGES[1:]:
+            body = llms if name == "llms.txt" else (ROOT / name.strip("/") / "index.html").read_text(encoding="utf-8")
+            check(word not in body, f"{name} 有「{word}」")
     for path in PAGES[2:]:
         if path.startswith("/services/"):
             text = (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")

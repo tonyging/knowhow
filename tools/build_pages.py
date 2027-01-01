@@ -377,9 +377,10 @@ def build_service(s):
     parts.append(crumb("服務項目", ABOUT + "#work", s["short"]))
     parts.append(hero(n, s["en"], s["h1"]))
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in s["facts"])
+    facts_cls = " pg-facts2" if len(s["facts"]) == 2 else ""
     parts.append(f"""<section class="pg-card pg-answer pg-rise" aria-label="簡短回答">
     <p class="pg-lead">{e(s["answer"])}</p>
-    <dl class="pg-facts pg-facts2">{facts}</dl>
+    <dl class="pg-facts{facts_cls}">{facts}</dl>
     <div class="pg-btns"><a class="pg-btn pg-btn-solid" href="../../#need" data-track="svc-need-cta">把需求丟過來</a></div>
   </section>""")
 
