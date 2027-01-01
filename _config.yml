@@ -1,0 +1,6 @@
+# GitHub Pages：這些是內部檔案，不放上線上站
+exclude:
+  - README.md
+  - docs
+  - tools
+  - .impeccable

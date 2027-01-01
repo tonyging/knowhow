@@ -454,6 +454,8 @@ a.u:hover{background-size:100% 1px;border-color:transparent}
 .js .on [data-a]{opacity:1;transform:none}
 .js .on .tile[data-a]{transition:opacity .9s var(--ease) calc(.2s + var(--k,0)*.09s),transform 1.1s var(--ease) calc(.2s + var(--k,0)*.09s),border-color .35s var(--ease),box-shadow .7s var(--ease),--g .5s var(--ease)}
 .js .hero-in [data-a]{transition-delay:calc(.25s + var(--k,0)*.14s)}
+/* 首屏的字一開始就看得到，不等進場動畫（最大內容繪製時間） */
+.js .hero [data-a]{opacity:1;transform:none;transition:none}
 /* 細線框畫出來 */
 .js .panel::before{transform:scale(0,1);transition:transform 1.5s var(--ease) .2s}
 .js .panel::after{transform:scale(1,0);transition:transform 1.6s var(--ease) .4s}
