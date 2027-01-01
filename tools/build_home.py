@@ -26,8 +26,8 @@ import site_config as S  # noqa: E402
 DRAFT = ROOT.parent.parent / "nuohao-site-redesign" / "samples" / "card-150"
 OUT = "home"
 
-TITLE = "諾豪資訊｜客製系統開發、官網、LINE 整合｜你沒講的，才是我們的工作"
-DESC = "諾豪資訊做企業內部系統、官網與 LINE 整合，進銷存、預約、店務 POS 都能線上試用，也可以直接把需求送過來。"
+TITLE = "諾豪資訊｜企業內部系統、網站｜你沒講的，才是我們的工作"
+DESC = "諾豪資訊做企業內部系統與網站，進銷存、預約排班、店務系統都能線上試用，也可以直接把需求送過來。"
 
 # 頁尾小入口：草圖裡的舊錨點 → (站內網址, 事件名稱)
 FOOT = {

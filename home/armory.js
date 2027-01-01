@@ -27,7 +27,6 @@
     { id: 'book', zone: 'tpl', name: '預約＋店家後台', tile: '預約＋後台', short: '預約', url: 'booking.demo', what: '客人自己選時段，店家後台收單', day: '3～5 個工作天起', tbc: true },
     { id: 'shop', zone: 'tpl', name: '購物網站', short: '購物', url: 'store.demo ／ 購物車', what: '商品、購物車、結帳、後台', day: '3～5 個工作天起', tbc: true },
     { id: 'web', zone: 'tpl', name: '品牌官網', short: '官網', url: 'brand.demo', what: '做到 AI 搜尋讀得懂', day: '2 天' },
-    { id: 'line', zone: 'tpl', name: 'LINE 官方帳號', short: 'LINE', url: 'line.demo ／ 圖文選單', what: '圖文選單、歡迎訊息、關鍵字回覆', day: '2～3 天' },
   ];
   const APPS = {
     pos(body, idx) {
@@ -248,23 +247,6 @@
       sync();
       every(idx, 3000, () => { p = (p + 1) % tabs.length; sync(); }, true);
     },
-    line(body, idx) {
-      body.classList.add('ap-line');
-      const reply = {
-        服務: '網站、LINE 預約、店家系統、自動化小工具。', 作品: '預約、購物、品牌官網三個示範站，都能直接點開試。',
-        我要報價: '回答三題，就回你做不做、起價和交期。', 聯絡: '直接在這裡留言就可以。',
-      };
-      const keys = Object.keys(reply);
-      body.innerHTML = `<div class="ap-card ap-chat"><header>諾豪資訊</header>
-          <div class="ap-bub" id="bub"><p>您好，點下面選單就能看服務、作品，或直接問價格。</p></div>
-          <div class="ap-menu">${keys.map((k) => `<button type="button" data-q="${k}">${k}</button>`).join('')}</div></div>`;
-      const bub = $('#bub', body);
-      const add = (t, me) => { bub.appendChild(el('p', me ? 'me' : '', t)); while (bub.children.length > 4) bub.firstChild.remove(); };
-      const ask = (k) => { add(k, true); setTimeout(() => add(reply[k]), 420); };
-      body.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) ask(b.dataset.q); });
-      let k = 0;
-      every(idx, 3400, () => ask(keys[k++ % keys.length]), true);
-    },
     legacy(body, idx) {
       body.classList.add('ap-leg');
       const rows = [['SO-1042', '軸承座', 40, '待出貨'], ['SO-1043', '傳動軸', 30, '已出貨'], ['SO-1044', '密封環', 120, '待出貨'], ['SO-1045', '軸承座', 50, '缺料']];
@@ -280,7 +262,7 @@
       every(idx, 2600, () => { v = v === 'old' ? 'new' : 'old'; sync(); }, true);
     },
   };
-  const LABEL = { erp: '示範', legacy: '示範', pos: '示範', pay: '我們做的系統', hub: '示範', auto: '自己每天在用', book: '示範', shop: '示範', web: '示範', line: '示範' };
+  const LABEL = { erp: '示範', legacy: '示範', pos: '示範', pay: '我們做的系統', hub: '示範', auto: '自己每天在用', book: '示範', shop: '示範', web: '示範' };
   const TNAME = { auto: '內部自動化' };
   const TAGS = [
     ['ERP進銷存', 'erp'], ['POS店務', 'pos'], ['預約', 'book'], ['網站維運監控', 'hub'], ['內部自動化', 'auto'],
@@ -328,7 +310,7 @@
     fit();
   };
   TAGS.forEach(([t, id]) => {
-    const SHORT = { erp: 'ERP', legacy: '舊系統', auto: '自動化', pos: 'POS', hub: '監控', pay: '結帳', book: '預約', shop: '購物', web: '官網', line: 'LINE' };
+    const SHORT = { erp: 'ERP', legacy: '舊系統', auto: '自動化', pos: 'POS', hub: '監控', pay: '結帳', book: '預約', shop: '購物', web: '官網' };
     const b = el('button', '', `<span class="tg-l">#${t}</span><span class="tg-s">${SHORT[id] || t}</span>`); b.type = 'button'; b.dataset.id = id; b.setAttribute('aria-label', t);
     b.addEventListener('click', () => showDemo(id)); tags.appendChild(b);
   });

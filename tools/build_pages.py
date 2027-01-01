@@ -5,7 +5,7 @@
 
 - 內容來源：tools/pages_content.py（文字）、tools/site_config.py（網址與追蹤碼）
 - 樣式：assets/page.css；截圖燈箱：assets/lightbox.js（都是手寫，不是產生的）
-- 輸出：services/<slug>/index.html、work/<slug>/index.html、shop/index.html、sitemap.xml
+- 輸出：services/<slug>/index.html、work/<slug>/index.html、shop/index.html、下架頁的轉址頁（REDIRECTS）、sitemap.xml
 - 只用標準函式庫。輸出檔可以隨時重跑覆蓋，不要手動修改。
 - 服務、作品、流程、退款這些段落在 /about/（about/index.html，手寫）；根目錄首頁由 tools/build_home.py 產生。
 """
@@ -33,18 +33,16 @@ ABOUT = "about/"  # 服務、作品、流程、退款等段落所在的頁
 SERVICE_TYPE = {
     "booking-system": "線上預約系統開發",
     "website": "形象官網製作",
-    "line-official-account": "LINE 官方帳號建置",
     "legacy-upgrade": "舊系統升級",
 }
 WORK_SHORT = {
     "glimmer-booking": "微光指尖",
     "lanan-coffee": "嵐岸咖啡",
     "liuwen-shop": "六紋",
-    "knowhow-line-oa": "諾豪的 LINE 官方帳號",
 }
-WORK_TRACK = {"glimmer-booking": "glimmer", "lanan-coffee": "coffee", "liuwen-shop": "shop", "knowhow-line-oa": "line"}
+WORK_TRACK = {"glimmer-booking": "glimmer", "lanan-coffee": "coffee", "liuwen-shop": "shop"}
 LINK_TRACK = {"看網站": "site", "看店家後台": "admin", "開一間示範店": "live",
-              "看後台怎麼改": "backend", "加 LINE 好友看看": "add"}
+              "看後台怎麼改": "backend"}
 # 版面是手寫的案例頁（內文在 tools/ 的 HTML 片段）；頁首、頁尾、sitemap 由本腳本套上，跟其他案例頁同步
 MANUAL_WORKS = [{
     "slug": "onepage-checkout",
@@ -61,6 +59,12 @@ EXTRA_PHONE = {
                         "微光指尖手機版畫面：美甲作品照片與底部「預約時段」按鈕"),
     "liuwen-shop": ("../../img/work-shop-mobile.webp",
                     "六紋手機版畫面：直排標語「先澀，後甘。」與商品照片"),
+}
+# 下架的頁：舊網址留一頁轉址（站台是 GitHub Pages，沒有伺服器端 301，做法同 /shop/）。
+# 資料夾路徑 → (轉去的站內路徑, 錨點)。2027-01-02 起不單獨接 LINE 官方帳號建置，服務頁與案例頁下架。
+REDIRECTS = {
+    "services/line-official-account": ("/services/booking-system/", ""),
+    "work/knowhow-line-oa": ("/about/", "#portfolio"),
 }
 GEN_NOTE = "<!-- 由 tools/build_pages.py 產生，不要手動修改；要改文字請改 tools/pages_content.py 再重跑 -->"
 
@@ -195,13 +199,6 @@ CASE_ART = {
         '<path d="M238 76 L248 52 H338 L348 76 Z"/><path d="M238 76 q9.2 10 18.3 0 q9.2 10 18.3 0 q9.2 10 18.3 0 q9.2 10 18.3 0 q9.2 10 18.3 0 q9.2 10 18.3 0"/>'
         '<path d="M244 90 V172 H342 V90"/><path d="M244 128 H342 M244 166 H342"/>',
         [(254, 104, 30, 24), (298, 110, 24, 18), (256, 146, 22, 20), (296, 142, 34, 24)]),
-    "knowhow-line-oa": (  # 客人一直問 → LINE 四格選單一格格亮起
-        '<rect x="16" y="40" width="80" height="30" rx="14"/><path d="M30 50 h40 M30 59 h26"/>'
-        '<rect x="42" y="90" width="80" height="30" rx="14"/><path d="M56 100 h46 M56 109 h22"/>'
-        '<rect x="16" y="140" width="80" height="30" rx="14"/><path d="M30 150 h36 M30 159 h30"/>',
-        '<rect x="262" y="30" width="74" height="152" rx="10"/><rect x="272" y="46" width="46" height="18" rx="8"/>'
-        '<rect x="270" y="104" width="58" height="68" rx="4"/><path d="M299 104 V172 M270 138 H328"/>',
-        [(274, 108, 21, 26), (303, 108, 21, 26), (274, 142, 21, 26), (303, 142, 21, 26)]),
 }
 
 
@@ -320,7 +317,7 @@ def footer():
     <div class="pg-foot-brand">
       <a class="pg-brand" href="../../"><img src="../../logo.png" width="34" height="34" alt=""><span>諾豪資訊</span></a>
       <p>把專業知識，變成可以直接使用的成品。</p>
-      <p>負責人：阿金，全端工程師。參與過全國性公共服務系統開發，現在專做小店的網站、預約系統與 LINE 官方帳號。</p>
+      <p>負責人：阿金，全端工程師。參與過全國性公共服務系統開發，現在專做企業內部系統與網站。</p>
       <p><a class="pg-u" href="../../{ABOUT}#refund">付款方式與退款政策</a></p>
     </div>
     <nav class="pg-foot-col" aria-label="服務說明"><h2>服務說明</h2><ul>{sv}</ul></nav>
@@ -404,12 +401,9 @@ def build_service(s):
     if s["work"]:
         w = WORKS[s["work"]]
         n += 1
-        if w["shots"]:
-            src, sw0, sh0, alt = w["shots"][0]
-            ww, hh = img_dims(src, sw0, sh0)
-            left = f'<div class="pg-case-fig"><a class="pg-case-img" href="{src}" target="_blank" rel="noopener" data-track="page-case-img"><img src="{src}" width="{ww}" height="{hh}" loading="lazy" alt="{e(alt)}">{ZOOM_ICO}</a>{zoom_hint(src)}</div>'
-        else:
-            left = LINE_MOCK.replace("pg-card pg-mock", "pg-card pg-mock pg-mock-sm")
+        src, sw0, sh0, alt = w["shots"][0]
+        ww, hh = img_dims(src, sw0, sh0)
+        left = f'<div class="pg-case-fig"><a class="pg-case-img" href="{src}" target="_blank" rel="noopener" data-track="page-case-img"><img src="{src}" width="{ww}" height="{hh}" loading="lazy" alt="{e(alt)}">{ZOOM_ICO}</a>{zoom_hint(src)}</div>'
         parts.append(f"""<section class="pg-sec pg-reveal">
   {label(n, "CASE")}
   <h2 class="pg-h2">對應的作品</h2>
@@ -468,25 +462,6 @@ def build_service(s):
 
 
 # ---------- 案例頁 ----------
-LINE_MOCK = """<figure class="pg-card pg-mock" role="img" aria-label="LINE 官方帳號畫面示意：歡迎訊息、作品卡片、我要報價，以及四格圖文選單">
-    <div class="pg-chat" aria-hidden="true">
-      <div class="pg-chat-bar"><i></i><span class="pg-mono">LINE OFFICIAL ACCOUNT</span></div>
-      <div class="pg-chat-body">
-        <div class="pg-bub pg-bub-bot"><span class="pg-mono">歡迎訊息</span><u></u><u></u></div>
-        <div class="pg-cards"><div><span class="pg-mono">作品與案例</span><u></u></div><div><span class="pg-mono">作品案例</span><u></u></div><div class="pg-peek"></div></div>
-        <div class="pg-bub pg-bub-me">我要報價</div>
-        <div class="pg-bub pg-bub-bot"><span class="pg-mono">回答三個問題，摘要推播給負責人</span><u></u></div>
-      </div>
-      <div class="pg-menu4">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>服務項目</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 15l5-4 4 3 3-2 5 4"/></svg>作品與案例</div>
-        <div class="pg-menu-hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-5 4v-4H6a2 2 0 0 1-2-2z"/></svg>我要報價</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 14l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 6a1 1 0 0 1 1-1z"/></svg>聯絡方式</div>
-      </div>
-    </div>
-  </figure>"""
-
-
 # 桌機：圖片右下角的放大鏡小提示（hover／焦點時出現）。手機：圖下方一顆次要按鈕「看大圖」。
 # 按鈕和圖片連到同一張大圖；圖片連結本身就有 alt 可以讀，按鈕對讀屏隱藏、不進 Tab 順序，避免重複。
 ZOOM_ICO = ('<span class="pg-zoom-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -726,6 +701,29 @@ def build_shop_closed():
 """)
 
 
+def build_redirects():
+    """下架頁的舊網址：noindex＋canonical 指到目標頁＋馬上轉過去（保留網址上的來源標記）。"""
+    for rel, (path, frag) in REDIRECTS.items():
+        write(os.path.join(rel, "index.html"), f"""<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>諾豪資訊</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{S.SITE}{path}">
+<script>location.replace("{path}"+location.search+"{frag}")</script>
+<meta http-equiv="refresh" content="0;url={path}{frag}">
+<link rel="icon" href="{"../" * (rel.count("/") + 1)}logo.png">
+</head>
+<body>
+{GEN_NOTE}
+<p><a href="{path}{frag}">前往新的頁面</a></p>
+</body>
+</html>
+""")
+
+
 def build_shop():
     sh = C.SHOP
     url = f"{S.SITE}/shop/"
@@ -932,6 +930,7 @@ def main():
     for w in MANUAL_WORKS:
         build_manual_work(w)
     build_shop() if S.SHOP_LIVE else build_shop_closed()
+    build_redirects()
     build_sitemap()
 
 

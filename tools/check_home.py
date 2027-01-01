@@ -19,12 +19,16 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_home as H  # noqa: E402
+import build_pages as P  # noqa: E402
 import site_config as S  # noqa: E402
 
 SHOTS = ROOT / "docs" / "home-v2-shots"
+# 下架後只剩轉址的舊網址（build_pages.REDIRECTS）不算頁面：不進 sitemap，也不能再有連結指過去
+GONE = {f"/{rel}/": path + frag for rel, (path, frag) in P.REDIRECTS.items()}
 PAGES = ["/", "/about/"] \
     + [f"/services/{p.parent.name}/" for p in sorted(ROOT.glob("services/*/index.html"))] \
     + [f"/work/{p.parent.name}/" for p in sorted(ROOT.glob("work/*/index.html"))] + (["/shop/"] if S.SHOP_LIVE else [])
+PAGES = [p for p in PAGES if p not in GONE]
 SIZES = [(1440, 900), (390, 844)]
 ANCHORS = ["top", "work", "services", "flow", "process", "portfolio", "works", "care", "care-plans",
            "trust", "about", "refund", "contact", "privacy", "terms"]
@@ -205,6 +209,27 @@ def services(b):
             pg.wait_for_timeout(1500)
             check(pg.url == BASE + "/", f"/shop/ 沒轉到首頁（JS {js}）：{pg.url}")
             ctx.close()
+    # 下架頁的舊網址（有沒有結尾斜線都要）：標籤完整，開了會到目標頁，網址上的來源標記要留著
+    for old, to in GONE.items():
+        text = (ROOT / old.strip("/") / "index.html").read_text(encoding="utf-8")
+        canon = S.SITE + to.split("#")[0]
+        check('content="noindex"' in text and f'rel="canonical" href="{canon}"' in text and 'http-equiv="refresh"' in text, f"{old} 轉址頁的標籤不完整")
+        check(to.split("#")[0] in PAGES, f"{old} 轉去的 {to} 不是現有的頁")
+        path, _, frag = to.partition("#")
+        for js in (True, False):
+            for frm, want in ((old, to), (old.rstrip("/"), to), (old + "?utm_source=tasker", f"{path}?utm_source=tasker{'#' + frag if frag else ''}")):
+                if not js and "?" in frm:
+                    continue  # 沒有 JS 時走 meta refresh，帶不了來源標記
+                ctx = b.new_context(java_script_enabled=js)
+                pg = ctx.new_page()
+                pg.goto(BASE + frm, wait_until="commit")
+                pg.wait_for_timeout(1500)
+                check(pg.url == BASE + want, f"{frm} 沒轉到 {want}（JS {js}）：{pg.url}")
+                ctx.close()
+    for name in ("llms.txt", "sitemap.xml", *(p.strip("/") + "/index.html" for p in PAGES)):
+        body = (ROOT / name.lstrip("/")).read_text(encoding="utf-8")
+        for old in GONE:
+            check(old.strip("/") not in body, f"{name} 還提到下架的 {old}")
     for path in PAGES:
         if not path.startswith("/services/"):
             continue
