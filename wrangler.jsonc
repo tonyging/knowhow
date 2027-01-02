@@ -1,0 +1,17 @@
+// 諾豪官網（純靜態檔）放上 Cloudflare Workers 靜態資產的設定。
+// 搬遷時把這個檔放到 nuohao-site repo 根目錄。裡面沒有金鑰（帳號 ID 不是金鑰）。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nuohao-site",
+  "account_id": "663d4231d876e5d340366714e1b16fe2", // 跟 nuohao-need、nuohao-inbox 同一個帳號
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,      // 先開著，用 nuohao-site.<子網域>.workers.dev 逐頁比對；切換完成後可改 false
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",                       // repo 根目錄就是網站；不上線的檔案由 .assetsignore 排除
+    "html_handling": "auto-trailing-slash", // /about → /about/（跟 GitHub Pages 同方向）
+    "not_found_handling": "404-page"        // 找不到的網址回 404.html，狀態碼 404
+  }
+  // 第 4 關掛自訂網域時才加上這段（網域要先在同一個 Cloudflare 帳號裡）：
+  // ,"routes": [{ "pattern": "nuohao.tw", "custom_domain": true }]
+}

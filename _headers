@@ -1,0 +1,4 @@
+# 跟 GitHub Pages 現在的回應對齊：允許其他來源讀取靜態檔。
+/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff

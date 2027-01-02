@@ -1,0 +1,25 @@
+# 不上線的檔案（取代 _config.yml 的 exclude；Cloudflare 不讀 _config.yml）
+# 寫法同 .gitignore。這個檔要放在 repo 根目錄（＝靜態資產目錄）。
+
+# 版本控制與設定
+.git
+.gitignore
+.assetsignore
+.impeccable
+.wrangler
+node_modules
+wrangler.jsonc
+package.json
+package-lock.json
+
+# GitHub Pages 專用，搬完就沒用了
+CNAME
+_config.yml
+
+# 內部文件與工具
+README.md
+docs
+tools
+data
+i18n
+**/__pycache__

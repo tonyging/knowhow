@@ -1,0 +1,17 @@
+# 沒有結尾斜線的網址，用 301 轉到有斜線的正式網址（跟 GitHub Pages 現在的行為一致）。
+# 不寫的話 Cloudflare 也會轉，但用的是 307。
+/about /about/ 301
+/shop /shop/ 301
+/services/booking-system /services/booking-system/ 301
+/services/website /services/website/ 301
+/services/line-official-account /services/line-official-account/ 301
+/services/legacy-upgrade /services/legacy-upgrade/ 301
+/work/glimmer-booking /work/glimmer-booking/ 301
+/work/lanan-coffee /work/lanan-coffee/ 301
+/work/liuwen-shop /work/liuwen-shop/ 301
+/work/knowhow-line-oa /work/knowhow-line-oa/ 301
+/work/onepage-checkout /work/onepage-checkout/ 301
+
+# Google Search Console 驗證檔：Cloudflare 預設會把 .html 網址轉到沒有副檔名的網址，
+# 這一行讓原網址直接回 200（內容不變），驗證不受影響。
+/google112b97dce942d55e.html /google112b97dce942d55e 200

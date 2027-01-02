@@ -4,3 +4,4 @@ exclude:
   - docs
   - tools
   - .impeccable
+  - wrangler.jsonc
